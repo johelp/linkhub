@@ -1,4 +1,5 @@
 'use client'
+import { displayPageUrl } from '@/lib/site'
 import { Children, cloneElement, isValidElement, useId, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useEditorStore } from '@/hooks/useEditorStore'
@@ -1392,7 +1393,7 @@ function SeoEditor({ seo, slug, suggested, onUpdate }: { seo: PageSettings['seo'
       <div className="rounded-xl p-3" style={{ background: '#fff', border: '1px solid rgba(26,27,28,0.08)', boxShadow: '0 1px 2px rgba(26,27,28,0.03)' }}>
         <p className="text-xs font-semibold mb-1" style={{ color: '#5A5D60' }}>Vista previa Google</p>
         <p className="text-sm font-medium" style={{ color: '#1a0dab' }}>{seo.title || 'Título de tu página'}</p>
-        <p className="text-xs" style={{ color: '#006621' }}>linkhub.app/p/{slug}</p>
+        <p className="text-xs" style={{ color: '#006621' }}>{displayPageUrl(slug)}</p>
         <p className="text-xs mt-0.5" style={{ color: '#545454' }}>{seo.description || 'Descripción de tu página...'}</p>
       </div>
     </div>

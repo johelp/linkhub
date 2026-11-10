@@ -47,3 +47,9 @@ test('limiter allows N hits per window', () => {
   now = 2000
   assert.equal(ok('u'), true)
 })
+
+test('free plan drafts only contain blocks a free account can store', () => {
+  let n = 0
+  const page = draftToPage({ tagline: 't', bio: 'bio', services: [{ title: 'A', description: '' }], faq: [{ question: 'q', answer: 'a' }], schemaType: 'Store', color: '#112233' }, () => `id${n++}`, { freeOnly: true })
+  assert.deepEqual(page.blocks.map(b => b.type), ['section_label', 'link'])
+})

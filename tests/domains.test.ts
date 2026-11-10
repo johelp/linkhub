@@ -45,7 +45,8 @@ test('customer hosts can only reach the public page and its endpoints', () => {
   assert.deepEqual(routeForCustomerHost('/llms.txt', 'ana'), { kind: 'rewrite', path: '/p/ana/llms.txt' })
   assert.deepEqual(routeForCustomerHost('/_next/static/a.js', 'ana'), { kind: 'pass' })
   assert.deepEqual(routeForCustomerHost('/api/pay/stripe', 'ana'), { kind: 'pass' })
-  for (const p of ['/dashboard', '/editor/1', '/admin', '/auth', '/api/pages', '/api/mcp', '/api/admin/flags', '/p/otro']) {
+  assert.deepEqual(routeForCustomerHost('/l/abc', 'ana'), { kind: 'pass' })
+  for (const p of ['/api/loyalty/stamp', '/api/tickets/validate', '/dashboard', '/editor/1', '/admin', '/auth', '/api/pages', '/api/mcp', '/api/admin/flags', '/p/otro']) {
     assert.deepEqual(routeForCustomerHost(p, 'ana'), { kind: 'deny' }, p)
   }
 })

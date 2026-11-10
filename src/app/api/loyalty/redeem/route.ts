@@ -7,8 +7,11 @@ export async function POST(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { pageId, code } = await request.json()
-  if (!pageId || !code) return NextResponse.json({ error: 'pageId and code required' }, { status: 400 })
+  // Body comes from a QR scan or manual entry: never trust its shape.
+  const body = await request.json().catch(() => null) as { pageId?: unknown; code?: unknown } | null
+  const pageId = typeof body?.pageId === 'string' ? body.pageId : ''
+  const code = typeof body?.code === 'string' ? body.code.slice(0, 64) : ''
+  if (!pageId || !code.trim()) return NextResponse.json({ error: 'pageId and code required' }, { status: 400 })
 
   const { data: page } = await supabase.from('pages').select('id, user_id, blocks').eq('id', pageId).single()
   if (!page || page.user_id !== user.id) return NextResponse.json({ error: 'Not found' }, { status: 404 })

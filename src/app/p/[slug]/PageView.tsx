@@ -1,4 +1,5 @@
 'use client'
+import { SITE_URL } from '@/lib/site'
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import Image from 'next/image'
 import { Camera } from 'lucide-react'
@@ -311,7 +312,7 @@ export function PageView({ page: rawPage, editing = false, controls, knowledge =
 
           {page.settings.showPoweredBy && (
             <div className="hidden @4xl:block" style={{ textAlign: 'center', marginTop: 18 }}>
-              <a href="https://linkhub.app" target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: '#6B6E71', textDecoration: 'none' }}>
+              <a href={SITE_URL || '/'} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: '#6B6E71', textDecoration: 'none' }}>
                 Creado con LinkHub
               </a>
             </div>
@@ -376,7 +377,7 @@ export function PageView({ page: rawPage, editing = false, controls, knowledge =
           {/* Powered by (phones & tablets; on desktop it lives under the profile card) */}
           {page.settings.showPoweredBy && (
             <div className="@4xl:hidden" style={{ textAlign: 'center', marginTop: 32 }}>
-              <a href="https://linkhub.app" target="_blank" rel="noopener noreferrer"
+              <a href={SITE_URL || '/'} target="_blank" rel="noopener noreferrer"
                 style={{ fontSize: 11, color: '#6B6E71', textDecoration: 'none' }}>
                 Creado con LinkHub
               </a>

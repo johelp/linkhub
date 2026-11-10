@@ -1,4 +1,5 @@
 'use client'
+import { displayPageUrl } from '@/lib/site'
 import { Plus } from 'lucide-react'
 import { useEditorStore } from '@/hooks/useEditorStore'
 import { PageView, type EditingControls } from '@/app/p/[slug]/PageView'
@@ -76,7 +77,7 @@ export function EditorPreview({ onAddAt, onEditCover }: { onAddAt: (index?: numb
           style={{ background: '#fff', color: '#C8110A', border: '1.5px dashed #E8150A' }}>
           <Plus size={15} /> Añadir bloque
         </button>
-        <p className="py-3 text-xs" style={{ color: '#6B6E71' }}>linkhub.app/p/{page.slug}</p>
+        <p className="py-3 text-xs" style={{ color: '#6B6E71' }}>{displayPageUrl(page.slug)}</p>
       </div>
     </div>
   )

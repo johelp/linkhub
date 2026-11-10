@@ -1,6 +1,10 @@
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
-import { nanoid } from 'nanoid'
+import { nanoid, customAlphabet } from 'nanoid'
+
+// Slugs must match the database check ^[a-z0-9][a-z0-9-]{1,60}[a-z0-9]$: the
+// default nanoid alphabet has uppercase, "_" and "-", which that check rejects.
+const slugSuffix = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 6)
 import type { DaySchedule } from '@/types'
 
 export function cn(...inputs: ClassValue[]) {
@@ -17,7 +21,8 @@ export function generateSlug(name: string): string {
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
     .slice(0, 50)
-  return `${base}-${nanoid(6)}`
+  // Names with no latin letters or digits (emoji, other scripts) leave an empty base.
+  return `${base || 'pagina'}-${slugSuffix()}`
 }
 
 export function generateId(): string {

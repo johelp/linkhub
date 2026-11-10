@@ -70,7 +70,8 @@ export function txtMatches(answers: string[][], token: string): boolean {
 export type HostRoute = { kind: 'rewrite'; path: string } | { kind: 'pass' } | { kind: 'deny' }
 
 const PAGE_FILES = new Set(['/llms.txt', '/facts.json', '/contact.vcf', '/opengraph-image'])
-const PASS_PREFIXES = ['/_next/', '/api/pay/', '/api/subscribers', '/api/loyalty', '/api/tickets', '/t/']
+// /l/<code> = the visitor's loyalty card, /t/<code> = their ticket. Owner-only APIs are NOT served here.
+const PASS_PREFIXES = ['/_next/', '/api/pay/', '/l/', '/t/', '/legal/']
 
 export function routeForCustomerHost(pathname: string, slug: string): HostRoute {
   if (pathname === '/' || pathname === '') return { kind: 'rewrite', path: `/p/${slug}` }

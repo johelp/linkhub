@@ -68,38 +68,45 @@ export function EditorShell({ page, plan, connectedProviders, hiddenBlocks, know
     return () => window.removeEventListener('beforeunload', handleBeforeUnload)
   }, [])
 
-  // Returns true when the page is persisted. Safe to call concurrently.
+  // Returns true when the page is persisted. Safe to call concurrently: a call
+  // made while a save is in flight waits for it and, if edits happened in the
+  // meantime, saves again (so "Publicar" never publishes a stale version).
+  const inFlight = useRef<Promise<boolean> | null>(null)
   const savePage = useCallback(async (): Promise<boolean> => {
-    const st = useEditorStore.getState()
-    if (!st.page || savingRef.current) return false
-    savingRef.current = true
-    const sentRevision = st.revision
-    st.setSaving(true)
-    try {
-      const res = await fetch('/api/pages', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          pageId: st.page.id,
-          blocks: st.page.blocks,
-          settings: st.page.settings,
-          name: st.page.name,
-        }),
-      })
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}))
-        throw new Error(body?.error || 'No se pudo guardar')
-      }
-      useEditorStore.getState().markSaved(sentRevision)
-      return true
-    } catch (err) {
-      useEditorStore.getState().setSaveError(true)
-      toast.error(err instanceof Error ? err.message : 'No se pudo guardar', { id: 'save-error' })
-      return false
-    } finally {
-      savingRef.current = false
-      useEditorStore.getState().setSaving(false)
+    if (inFlight.current) {
+      const ok = await inFlight.current
+      if (!ok || !useEditorStore.getState().isDirty) return ok
     }
+    const st = useEditorStore.getState()
+    if (!st.page) return false
+    const run = (async () => {
+      savingRef.current = true
+      const sentRevision = st.revision
+      st.setSaving(true)
+      try {
+        const res = await fetch('/api/pages', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pageId: st.page!.id, blocks: st.page!.blocks, settings: st.page!.settings, name: st.page!.name }),
+        })
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}))
+          throw new Error(body?.error || 'No se pudo guardar')
+        }
+        useEditorStore.getState().markSaved(sentRevision)
+        return true
+      } catch (err) {
+        useEditorStore.getState().setSaveError(true)
+        toast.error(err instanceof Error ? err.message : 'No se pudo guardar', { id: 'save-error' })
+        return false
+      } finally {
+        savingRef.current = false
+        inFlight.current = null
+        useEditorStore.getState().setSaving(false)
+      }
+    })()
+    inFlight.current = run
+    return run
   }, [])
 
   // Autosave: shortly after the last edit (and retry with a longer pause after

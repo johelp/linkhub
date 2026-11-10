@@ -64,7 +64,7 @@ export function NewPageButton({ canCreate, plan, asCard, aiEnabled }: Props) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) { toast.error('Sesión expirada'); setLoading(false); return }
 
-    const generated = aiDraft ? draftToPage(aiDraft, generateId) : null
+    const generated = aiDraft ? draftToPage(aiDraft, generateId, { freeOnly: plan === 'free' }) : null
     const slug = generateSlug(name)
     const { data, error } = await supabase.from('pages').insert({
       user_id: user.id,

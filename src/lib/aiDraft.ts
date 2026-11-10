@@ -63,10 +63,13 @@ const onlyEs = <T extends Record<string, string>>(es: T): Tr<T> => {
 const ICONS = ['✨', '💼', '📌', '🎯', '🛠️', '⭐']
 
 /** Draft -> page content in the same shape the editor creates. */
-export function draftToPage(draft: Draft, newId: () => string) {
+export function draftToPage(draft: Draft, newId: () => string, opts: { freeOnly?: boolean } = {}) {
+  // Free plans can only store link / section_label / divider blocks (the database
+  // enforces it), so the presentation goes to the page description instead.
+  const free = !!opts.freeOnly
   const mk = (type: string, data: Record<string, unknown>) => ({ id: newId(), type, order: 0, visible: true, seasonFilter: 'always', data })
   const blocks: ReturnType<typeof mk>[] = []
-  if (draft.bio) blocks.push(mk('text', { translations: onlyEs({ content: draft.bio }), align: 'center', size: 'md' }))
+  if (draft.bio && !free) blocks.push(mk('text', { translations: onlyEs({ content: draft.bio }), align: 'center', size: 'md' }))
   if (draft.services.length) {
     blocks.push(mk('section_label', { translations: onlyEs({ text: 'Servicios' }), seasonFilter: 'always' }))
     draft.services.forEach((s, i) => blocks.push(mk('link', {
@@ -74,8 +77,8 @@ export function draftToPage(draft: Draft, newId: () => string) {
       translations: onlyEs({ title: s.title, description: s.description }),
     })))
   }
-  if (draft.faq.length) blocks.push(mk('faq', { translations: onlyEs({ title: 'Preguntas frecuentes' }) }))
-  blocks.push(mk('contact_card', { phone: '', email: '', address: '', mapUrl: '', whatsapp: '', whatsappMessage: 'Hola, quería hacerte una consulta' }))
+  if (draft.faq.length && !free) blocks.push(mk('faq', { translations: onlyEs({ title: 'Preguntas frecuentes' }) }))
+  if (!free) blocks.push(mk('contact_card', { phone: '', email: '', address: '', mapUrl: '', whatsapp: '', whatsappMessage: 'Hola, quería hacerte una consulta' }))
   blocks.forEach((b, i) => { b.order = i })
   return {
     blocks,
