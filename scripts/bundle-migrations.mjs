@@ -1,10 +1,10 @@
-// Concatenates supabase/migrations/011..021 into one script for the Supabase
-// SQL editor. Run: npm run sql:bundle [from] [to]  (default 11 21 → supabase/bundles/011-021.sql;
-// use `npm run sql:bundle 1 21` for a brand-new, empty project).
+// Concatenates supabase/migrations/011..023 into one script for the Supabase
+// SQL editor. Run: npm run sql:bundle [from] [to]  (default 11 23 → supabase/bundles/011-023.sql;
+// use `npm run sql:bundle 1 23` for a brand-new, empty project).
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 
 const args = process.argv.slice(2)
-const FROM = Number(args[0] ?? 11), TO = Number(args[1] ?? 22)
+const FROM = Number(args[0] ?? 11), TO = Number(args[1] ?? 23)
 const dir = new URL('../supabase/migrations/', import.meta.url)
 const files = readdirSync(dir).filter(f => /^\d{3}_.*\.sql$/.test(f)).filter(f => { const n = Number(f.slice(0, 3)); return n >= FROM && n <= TO }).sort()
 

@@ -1,4 +1,5 @@
 'use client'
+import { displayPageUrl } from '@/lib/site'
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
@@ -60,7 +61,7 @@ export function PagesGrid({ pages, canCreate, plan, showClicks, aiEnabled }: { p
             </div>
             <div className="px-4 pt-8 pb-4">
               <h3 className="text-[15px] font-bold text-[#1A1B1C] truncate">{p.name}</h3>
-              <p className="text-xs text-[#6B6E71] truncate">linkhub.app/p/{p.slug}</p>
+              <p className="text-xs text-[#6B6E71] truncate">{displayPageUrl(p.slug)}</p>
 
               <dl className="grid grid-cols-3 gap-2 my-4 text-center">
                 {[
