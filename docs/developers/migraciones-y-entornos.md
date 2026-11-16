@@ -27,6 +27,7 @@ Las migraciones están en `supabase/migrations/`, numeradas e **idempotentes** (
 | 022 | `022_security_advisor_fixes.sql` | Vistas `security_invoker`, revoca `EXECUTE` en funciones de trigger, fija `search_path` | Vistas que saltan RLS |
 | 021 | `021_custom_domains.sql` | `custom_domains` + estado (pending/verified/active), token y restricciones; **sustituye la política de la 001** (el dueño ya no puede escribir `verified`) | Sin dominio propio |
 | 020 | `020_roadmap_votes.sql` | `roadmap_votes` (máx. 10 votos por cuenta, RLS del dueño; totales solo con service role) | Sin votos en Próximamente |
+| 023 | `023_loyalty_hardening.sql` | Tarjetas de sellos: solo en páginas publicadas, código y `block_id` con formato válido, máx. 30 tarjetas/minuto por página | Cualquiera puede crear tarjetas sin límite para cualquier página |
 
 Notas:
 
@@ -60,5 +61,5 @@ Plantilla: `.env.local.example`. En Vercel/Railway se cargan en el panel del pro
 El MCP, la API de claves y `/api/v1` **no añaden variables nuevas**: usan las de Supabase y `NEXT_PUBLIC_APP_URL`. Redsys no necesita variables de plataforma (credenciales por vendedor).
 
 
-## Script único 011–021
-`supabase/bundles/011-022.sql` (y `001-022.sql`, solo para un proyecto nuevo y vacío) reúne las migraciones 011 a 021 en una sola transacción, con comprobación previa de 001–010 y consulta de verificación final. Se regenera con `npm run sql:bundle` (no editar a mano). Para pegarlo en el SQL Editor de **staging**.
+## Script único 011–023
+`supabase/bundles/011-023.sql` (y `001-023.sql`, solo para un proyecto nuevo y vacío) reúne las migraciones 011 a 023 en una sola transacción, con comprobación previa de 001–010 y consulta de verificación final. Se regenera con `npm run sql:bundle` (no editar a mano). Para pegarlo en el SQL Editor de **staging**.

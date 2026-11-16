@@ -2,6 +2,19 @@
 
 Formato: más reciente primero. Cada cambio en rutas, migraciones, variables, bloques, flags, herramientas MCP o pasarelas debe añadir aquí una entrada (ver «Política de documentación» en `AGENTS.md`).
 
+## 2026-11-16 — Repaso de producción del núcleo
+
+**Corregido**
+- Crear una página fallaba a menudo: el slug aleatorio podía llevar mayúsculas, `_` o `-` al final, que la base de datos rechaza. Ahora solo usa `a-z0-9` (`generateSlug`).
+- El borrador de página con IA incluía bloques Pro (texto, preguntas frecuentes, tarjeta de contacto) en cuentas gratuitas y el guardado fallaba; en plan gratuito se omiten.
+- «Publicar» durante un guardado en curso podía publicar la versión anterior: ahora espera a ese guardado y vuelve a guardar si quedan cambios.
+- Las rutas de sellos y validación de entradas (`/api/loyalty/stamp`, `/api/loyalty/redeem`, `/api/tickets/validate`) devolvían 500 con un cuerpo no JSON; ahora responden 400.
+- La interfaz mostraba `linkhub.app` fijo; usa el dominio real (`src/lib/site.ts`, a partir de `NEXT_PUBLIC_APP_URL`).
+
+**Seguridad**
+- Los dominios de cliente ya no sirven las API privadas del dueño (`/api/loyalty`, `/api/tickets`); solo `/api/pay/`.
+- **Migración 023** (`023_loyalty_hardening.sql`, aplicada en `rfgmqiuujpngemnngzmo`): las tarjetas de sellos anónimas solo se crean en páginas publicadas, con código y `block_id` válidos y un máximo de 30 por minuto y página. Scripts únicos regenerados: `011-023.sql` y `001-023.sql`.
+
 ## 2026-11-10 — WhatsApp único de la página y diagnóstico de la base de datos
 
 **Añadido**
