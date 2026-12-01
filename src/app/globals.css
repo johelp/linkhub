@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --paper: #FAFAF8;
   --red:    #E8150A;
   --red-d:  #B50F07;
   --red-l:  #FEF0EF;

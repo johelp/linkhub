@@ -33,6 +33,8 @@ const MUTED = '#5B6064'
 const LINE = 'rgba(17,19,20,0.10)'
 const PAPER = '#FAFAF8'
 const ACCENT = '#E8150A'
+const OK = '#15803D'
+const WARM = '#FFF6EF'
 
 const LAUNCH_OFFER_HREF = `mailto:${CONTACT_EMAIL}?subject=Acceso%20de%20lanzamiento%20LinkHub`
 
@@ -115,11 +117,11 @@ export default function LandingPage() {
 
       <main id="contenido">
         {/* HERO */}
-        <section aria-labelledby="hero-h" style={{ borderBottom: `1px solid ${LINE}`, background: 'radial-gradient(900px 520px at 88% 0%, rgba(232,21,10,.09), transparent 62%), radial-gradient(760px 520px at -5% 100%, rgba(15,118,110,.09), transparent 60%), #FAFAF8' }}>
+        <section aria-labelledby="hero-h" style={{ borderBottom: `1px solid ${LINE}`, background: PAPER }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24 grid gap-14 lg:grid-cols-[1.05fr_0.95fr] items-center">
             <div className="text-center lg:text-left">
               <p className="hero-fade-up text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: MUTED, animationDelay: '0s' }}>Para autónomos y profesionales</p>
-              <h1 id="hero-h" className="hero-fade-up mt-4 font-bold" style={{ fontSize: 'clamp(36px, 5.2vw, 60px)', lineHeight: 1.06, letterSpacing: '-0.035em', animationDelay: '.06s' }}>
+              <h1 id="hero-h" className="hero-fade-up mt-4 font-bold" style={{ fontSize: 'clamp(32px, 3.9vw, 48px)', lineHeight: 1.06, letterSpacing: '-0.035em', animationDelay: '.06s' }}>
                 <HeadlineWords />
               </h1>
               <p className="hero-fade-up mx-auto lg:mx-0 mt-6 max-w-[560px]" style={{ fontSize: 'clamp(17px, 1.6vw, 19px)', lineHeight: 1.6, color: BODY, animationDelay: '.12s' }}>
@@ -133,12 +135,9 @@ export default function LandingPage() {
                   Ver un ejemplo
                 </a>
               </div>
-              <p className="hero-fade-up mt-5 text-[13px] lg:text-left text-center" style={{ color: MUTED, animationDelay: '.3s' }}>
-                Cobra con <strong style={{ color: INK }}>Mercado Pago</strong>, <strong style={{ color: INK }}>Stripe</strong> o <strong style={{ color: INK }}>Redsys</strong>, y te ayudamos a ponerla en marcha.
-              </p>
-              <ul className="hero-fade-up mt-6 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14px]" style={{ color: MUTED, listStyle: 'none', padding: 0, animationDelay: '.24s' }}>
+              <ul className="hero-fade-up mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14px]" style={{ color: MUTED, listStyle: 'none', padding: 0, animationDelay: '.24s' }}>
                 {['Gratis para empezar', 'Sin tarjeta de crédito', 'Publicada en minutos'].map(t => (
-                  <li key={t} className="flex items-center gap-2"><Check size={15} aria-hidden style={{ color: '#15803D' }} />{t}</li>
+                  <li key={t} className="flex items-center gap-2"><Check size={15} aria-hidden style={{ color: OK }} />{t}</li>
                 ))}
               </ul>
             </div>
@@ -164,7 +163,7 @@ export default function LandingPage() {
         </section>
 
         {/* STORY: the problem in one scene */}
-        <section aria-labelledby="story-h" style={{ background: '#FFF6EF', borderBottom: `1px solid ${LINE}` }}>
+        <section aria-labelledby="story-h" style={{ background: WARM, borderBottom: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28 grid gap-12 lg:grid-cols-2 items-center">
             <Reveal>
               <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: MUTED }}>Lo que cambia</p>
@@ -193,7 +192,7 @@ export default function LandingPage() {
                 <ul key={copy} className={copy ? 'marquee-dup flex gap-3' : 'flex gap-3'} aria-hidden={copy ? true : undefined} style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                   {NICHES.map(n => (
                     <li key={n.slug}>
-                      <Link href={`/ejemplos/${n.slug}`} tabIndex={copy ? -1 : undefined} className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[15px] font-semibold no-underline whitespace-nowrap" style={{ border: `1px solid ${LINE}`, color: INK, background: '#FAFAF8' }}>
+                      <Link href={`/ejemplos/${n.slug}`} tabIndex={copy ? -1 : undefined} className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[15px] font-semibold no-underline whitespace-nowrap" style={{ border: `1px solid ${LINE}`, color: INK, background: PAPER }}>
                         <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: n.color }} />{n.label}
                       </Link>
                     </li>
@@ -212,7 +211,7 @@ export default function LandingPage() {
           <div className="mt-12 grid gap-px rounded-2xl overflow-hidden sm:grid-cols-2 lg:grid-cols-3" style={{ background: LINE, border: `1px solid ${LINE}` }}>
             {segments.map((s, i) => (
               <Reveal key={s.title} delay={(i % 3) * 70} style={{ background: '#fff' }}>
-                <Link href={s.href} className="group block h-full p-7 no-underline transition-colors hover:bg-[#FAFAF8]">
+                <Link href={s.href} className="group block h-full p-7 no-underline transition-colors hover:bg-[var(--paper)]">
                   <s.icon size={22} strokeWidth={1.75} aria-hidden />
                   <h3 className="mt-5 text-[17px] font-semibold" style={{ color: INK }}>{s.title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed" style={{ color: BODY }}>{s.text}</p>
@@ -308,7 +307,7 @@ export default function LandingPage() {
                 <li key={what} className="px-5 py-4" style={{ borderTop: i ? `1px solid ${LINE}` : 'none' }}>
                   <p className="text-[15px] font-medium" style={{ color: INK }}>{what}</p>
                   <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px]">
-                    <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: INK }}><Check size={16} aria-hidden style={{ color: '#15803D' }} />LinkHub{typeof mine === 'string' ? `: ${mine.toLowerCase()}` : ''}</span>
+                    <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: INK }}><Check size={16} aria-hidden style={{ color: OK }} />LinkHub{typeof mine === 'string' ? `: ${mine.toLowerCase()}` : ''}</span>
                     <span className="inline-flex items-center gap-1.5" style={{ color: MUTED }}>
                       {other === true ? <><Check size={16} aria-hidden />Panel de enlaces</> : other === false ? <><Minus size={16} aria-hidden />Panel de enlaces: no</> : <>Panel de enlaces: {String(other).toLowerCase()}</>}
                     </span>
@@ -331,8 +330,8 @@ export default function LandingPage() {
                   {COMPARE.map(([what, other, mine]) => (
                     <tr key={String(what)} style={{ borderTop: `1px solid ${LINE}` }}>
                       <th scope="row" className="px-5 py-4 font-medium" style={{ color: INK }}>{what}</th>
-                      <td className="px-5 py-4">{other === true ? <><Check size={18} aria-hidden style={{ color: '#15803D' }} /><span className="sr-only">Sí</span></> : other === false ? <><Minus size={18} aria-hidden style={{ color: '#9AA0A5' }} /><span className="sr-only">No</span></> : <span style={{ color: MUTED }}>{other}</span>}</td>
-                      <td className="px-5 py-4 font-semibold">{mine === true ? <><Check size={18} aria-hidden style={{ color: '#15803D' }} /><span className="sr-only">Sí</span></> : <span>{mine}</span>}</td>
+                      <td className="px-5 py-4">{other === true ? <><Check size={18} aria-hidden style={{ color: OK }} /><span className="sr-only">Sí</span></> : other === false ? <><Minus size={18} aria-hidden style={{ color: '#9AA0A5' }} /><span className="sr-only">No</span></> : <span style={{ color: MUTED }}>{other}</span>}</td>
+                      <td className="px-5 py-4 font-semibold">{mine === true ? <><Check size={18} aria-hidden style={{ color: OK }} /><span className="sr-only">Sí</span></> : <span>{mine}</span>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -367,7 +366,7 @@ export default function LandingPage() {
           </Reveal>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {NICHES.slice(0, 8).map(n => (
-              <Link key={n.slug} href={`/ejemplos/${n.slug}`} className="group flex items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 no-underline transition-colors hover:bg-[#FAFAF8]" style={{ border: `1px solid ${LINE}`, color: INK }}>
+              <Link key={n.slug} href={`/ejemplos/${n.slug}`} className="group flex items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 no-underline transition-colors hover:bg-[var(--paper)]" style={{ border: `1px solid ${LINE}`, color: INK }}>
                 <span className="flex items-center gap-3 min-w-0"><span aria-hidden className="h-8 w-1.5 rounded-full flex-shrink-0" style={{ background: n.color }} /><span className="min-w-0"><span className="block text-[15px] font-semibold truncate">{n.label}</span><span className="block text-[12.5px] truncate" style={{ color: MUTED }}>{n.who}</span></span></span>
                 <ArrowRight size={15} aria-hidden className="flex-shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -378,11 +377,10 @@ export default function LandingPage() {
         {/* CONTROL / ONBOARDING / GATEWAYS */}
         <section aria-labelledby="control-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
           <Reveal><SectionHead id="control-h" eyebrow="Tú decides" title="Control total sobre tu página, desde el primer día" lead="Sin depender de un desarrollador ni de una agencia." /></Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
             {[
               { icon: SlidersHorizontal, title: 'Tú mandas sobre tu página', text: 'Editas contenido, diseño, idiomas y enlaces cuando quieras, sin pedir permiso. Tus contactos y tus datos son tuyos y puedes exportarlos.', items: ['Edición sin límites y guardado automático', 'Exporta tus contactos y tus cobros a CSV'] },
               { icon: LifeBuoy, title: 'Puesta en marcha asistida', text: 'Un asistente te guía paso a paso para crear tu página y conectar tus cobros, y te acompañamos si te atascas.', items: ['Plantillas por tipo de negocio', 'Asistente de cobros en 3 pasos', 'Soporte por correo'] },
-              { icon: Wallet, title: 'Cobros con tu pasarela', text: 'Cada cliente elige cómo cobrar. El dinero va directo a tu cuenta; LinkHub no retiene fondos.', items: ['Mercado Pago', 'Stripe', 'Redsys (TPV de tu banco)'] },
             ].map((c, i) => (
               <Reveal key={c.title} delay={i * 80}>
                 <div className="h-full rounded-2xl p-8" style={{ background: '#fff', border: `1px solid ${LINE}` }}>
@@ -390,13 +388,12 @@ export default function LandingPage() {
                   <h3 className="mt-5 text-[19px] font-semibold">{c.title}</h3>
                   <p className="mt-3 text-[15.5px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
                   <ul className="mt-5 space-y-2.5" style={{ listStyle: 'none', padding: 0 }}>
-                    {c.items.map(it => <li key={it} className="flex gap-3 text-[15px]" style={{ color: BODY }}><Check size={17} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: '#15803D' }} />{it}</li>)}
+                    {c.items.map(it => <li key={it} className="flex gap-3 text-[15px]" style={{ color: BODY }}><Check size={17} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: OK }} />{it}</li>)}
                   </ul>
                 </div>
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-[13.5px]" style={{ color: MUTED }}>Mercado Pago, Stripe y Redsys son marcas de sus respectivos titulares. La disponibilidad de cada pasarela depende de tu país y se está activando de forma gradual.</p>
         </section>
 
         {/* MARKETS */}
@@ -412,13 +409,14 @@ export default function LandingPage() {
                   <div className="h-full rounded-2xl p-8" style={{ border: `1px solid ${LINE}`, background: PAPER }}>
                     <h3 className="text-[20px] font-semibold">{m.t}</h3>
                     <ul className="mt-5 space-y-3" style={{ listStyle: 'none', padding: 0 }}>
-                      {m.items.map(it => <li key={it} className="flex gap-3 text-[16px]" style={{ color: BODY }}><Check size={18} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: '#15803D' }} />{it}</li>)}
+                      {m.items.map(it => <li key={it} className="flex gap-3 text-[16px]" style={{ color: BODY }}><Check size={18} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: OK }} />{it}</li>)}
                     </ul>
                   </div>
                 </Reveal>
               ))}
             </div>
-            <p className="mt-6 flex items-center gap-2 text-[14px]" style={{ color: MUTED }}><Languages size={16} aria-hidden />Tu página puede mostrarse en varios idiomas, útil si atiendes a turistas o clientes internacionales.</p>
+            <p className="mt-6 text-[13.5px]" style={{ color: MUTED }}>Mercado Pago, Stripe y Redsys son marcas de sus respectivos titulares. La disponibilidad de cada pasarela depende de tu país y se está activando de forma gradual.</p>
+            <p className="mt-3 flex items-center gap-2 text-[14px]" style={{ color: MUTED }}><Languages size={16} aria-hidden />Tu página puede mostrarse en varios idiomas, útil si atiendes a turistas o clientes internacionales.</p>
           </div>
         </section>
 
@@ -466,7 +464,7 @@ export default function LandingPage() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {QR_TOOLS.map(t => (
-              <Link key={t.slug} href={`/herramientas/${t.slug}`} className="flex items-center gap-3 rounded-xl px-5 py-4 no-underline bg-white transition-colors hover:bg-[#FAFAF8]" style={{ border: `1px solid ${LINE}`, color: INK }}>
+              <Link key={t.slug} href={`/herramientas/${t.slug}`} className="flex items-center gap-3 rounded-xl px-5 py-4 no-underline bg-white transition-colors hover:bg-[var(--paper)]" style={{ border: `1px solid ${LINE}`, color: INK }}>
                 <QrCode size={20} strokeWidth={1.75} aria-hidden /><span className="text-[15px] font-semibold">{t.label}</span>
               </Link>
             ))}
@@ -500,9 +498,9 @@ export default function LandingPage() {
         </div>
         <p className="mx-auto max-w-[1160px] px-5 sm:px-8 pb-10 text-[13px] flex flex-wrap gap-x-5 gap-y-2" style={{ color: MUTED }}>
           <span>© {new Date().getFullYear()} LinkHub</span>
-          <a href="/legal/privacidad" className="underline">Privacidad</a>
-          <a href="/legal/terminos" className="underline">Términos</a>
-          <a href="/legal/cookies" className="underline">Cookies</a>
+          <Link href="/legal/privacidad" className="underline">Privacidad</Link>
+          <Link href="/legal/terminos" className="underline">Términos</Link>
+          <Link href="/legal/cookies" className="underline">Cookies</Link>
         </p>
       </footer>
     </div>
@@ -528,7 +526,7 @@ function Feature({ icon: Icon, title, text, points, note, flip, children }: { ic
           <h3 className="mt-5 font-bold" style={{ fontSize: 'clamp(24px, 2.6vw, 30px)', lineHeight: 1.15, letterSpacing: '-0.025em' }}>{title}</h3>
           <p className="mt-4 text-[17px] leading-relaxed" style={{ color: BODY }}>{text}</p>
           <ul className="mt-6 space-y-3" style={{ listStyle: 'none', padding: 0 }}>
-            {points.map(p => <li key={p} className="flex gap-3 text-[16px]" style={{ color: BODY }}><Check size={18} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: '#15803D' }} />{p}</li>)}
+            {points.map(p => <li key={p} className="flex gap-3 text-[16px]" style={{ color: BODY }}><Check size={18} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: OK }} />{p}</li>)}
           </ul>
           {note && <p className="mt-4 text-[14px]" style={{ color: MUTED }}>{note}</p>}
         </div>

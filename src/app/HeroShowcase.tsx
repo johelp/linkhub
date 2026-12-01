@@ -27,7 +27,7 @@ export function HeroShowcase() {
       <div aria-hidden className="hidden lg:flex hero-chip-pos hero-chip-in items-center gap-2 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold" style={{ ['--c' as string]: 1, right: -26, top: '46%', background: '#fff', color: INK, boxShadow: '0 12px 30px -10px rgba(17,19,20,.28)', border: '1px solid rgba(17,19,20,.06)' }}>
         <span className="hero-chip flex items-center gap-2" style={{ animationDelay: '1.2s' }}><ShoppingBag size={16} style={{ color: '#E8150A' }} /> Pedido por WhatsApp</span>
       </div>
-      <div aria-hidden className="hidden lg:flex hero-chip-pos hero-chip-in items-center gap-2 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold" style={{ ['--c' as string]: 2, left: 6, bottom: '18%', background: '#fff', color: INK, boxShadow: '0 12px 30px -10px rgba(17,19,20,.28)', border: '1px solid rgba(17,19,20,.06)' }}>
+      <div aria-hidden className="hidden lg:flex hero-chip-pos hero-chip-in items-center gap-2 rounded-2xl px-3.5 py-2.5 text-[13px] font-semibold" style={{ ['--c' as string]: 2, left: -34, bottom: '14%', background: '#fff', color: INK, boxShadow: '0 12px 30px -10px rgba(17,19,20,.28)', border: '1px solid rgba(17,19,20,.06)' }}>
         <span className="hero-chip flex items-center gap-2" style={{ animationDelay: '2.1s' }}><CreditCard size={16} style={{ color: '#1D4ED8' }} /> Cobro recibido · 45 €</span>
       </div>
       <div className="hero-phone-in relative z-[1]" style={{ width: 'min(100%, 320px)' }}>
