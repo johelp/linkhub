@@ -66,9 +66,8 @@ export function LivePreview() {
     <section id="probar" aria-labelledby="probar-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[1fr_auto] items-start">
         <div className="max-w-[560px]">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: MUTED }}>Pruébalo ahora</p>
-          <h2 id="probar-h" className="mt-3 font-bold" style={{ fontSize: 'clamp(30px, 4vw, 46px)', lineHeight: 1.08, letterSpacing: '-0.03em', color: INK }}>Monta tu página en 20 segundos</h2>
-          <p className="mt-4 text-[18px] leading-relaxed" style={{ color: BODY }}>Elige tu sector, ponle tu nombre y tu color. Después usa la página de la derecha: pide una cita, arma un pedido. Es de verdad, solo que sin enviar nada.</p>
+          <h2 id="probar-h" className="font-bold" style={{ fontSize: 'clamp(30px, 4vw, 46px)', lineHeight: 1.08, letterSpacing: '-0.03em', color: INK }}>Prueba una página con tu sector y tu nombre</h2>
+          <p className="mt-4 text-[18px] leading-relaxed" style={{ color: BODY }}>Elige sector, nombre y color, y la página de la derecha cambia al momento. Puedes pedir una cita o armar un pedido; no se envía nada.</p>
 
           <fieldset className="mt-8" style={{ border: 0, padding: 0, margin: '28px 0 0' }}>
             <legend className="text-[14px] font-semibold mb-2.5" style={{ color: INK }}>1 · Tu sector</legend>

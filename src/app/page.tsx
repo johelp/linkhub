@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import type { Metadata } from 'next'
-import { ArrowRight, Check, CalendarClock, ShoppingBag, CreditCard, BarChart3, Stethoscope, Scissors, GraduationCap, Utensils, Ticket, Mountain, QrCode, Languages, MonitorSmartphone, SlidersHorizontal, LifeBuoy, Wallet, Search, Bot, Minus } from 'lucide-react'
+import { ArrowRight, Check, QrCode, Languages, Minus } from 'lucide-react'
 import { LivePreview } from './LivePreview'
 import { Reveal, LandingNav, StickyCta } from './landing/ScrollFx'
 import { HeroShowcase } from './HeroShowcase'
@@ -39,12 +39,12 @@ const WARM = '#FFF6EF'
 const LAUNCH_OFFER_HREF = `mailto:${CONTACT_EMAIL}?subject=Acceso%20de%20lanzamiento%20LinkHub`
 
 const segments = [
-  { icon: Stethoscope, title: 'Salud y bienestar', text: 'Consultas, terapias y fisioterapia con solicitud de cita y horarios claros.', href: '/para/profesionales-y-clases' },
-  { icon: Scissors, title: 'Belleza y estética', text: 'Peluquerías y centros con reservas por WhatsApp y horario siempre al día.', href: '/para/peluquerias-y-salones' },
-  { icon: GraduationCap, title: 'Clases y formación', text: 'Profesores y entrenadores con servicios, tarifas y reserva de plaza.', href: '/para/profesionales-y-clases' },
-  { icon: Utensils, title: 'Gastronomía y comercio', text: 'Carta, catálogo y pedidos a domicilio o para recoger, directos a tu móvil.', href: '/para/restaurantes' },
-  { icon: Ticket, title: 'Eventos', text: 'Venta de entradas con código QR y validación en la puerta.', href: '/para/eventos' },
-  { icon: Mountain, title: 'Turismo y temporada', text: 'Contenido que cambia con la temporada y en varios idiomas.', href: '/para/turismo-y-temporada' },
+  { title: 'Salud y bienestar', text: 'Consultas, terapias y fisioterapia con solicitud de cita y horarios claros.', href: '/para/profesionales-y-clases' },
+  { title: 'Belleza y estética', text: 'Peluquerías y centros con reservas por WhatsApp y horario siempre al día.', href: '/para/peluquerias-y-salones' },
+  { title: 'Clases y formación', text: 'Profesores y entrenadores con servicios, tarifas y reserva de plaza.', href: '/para/profesionales-y-clases' },
+  { title: 'Gastronomía y comercio', text: 'Carta, catálogo y pedidos a domicilio o para recoger, directos a tu móvil.', href: '/para/restaurantes' },
+  { title: 'Eventos', text: 'Venta de entradas con código QR y validación en la puerta.', href: '/para/eventos' },
+  { title: 'Turismo y temporada', text: 'Contenido que cambia con la temporada y en varios idiomas.', href: '/para/turismo-y-temporada' },
 ]
 
 const steps = [
@@ -135,46 +135,24 @@ export default function LandingPage() {
                   Ver un ejemplo
                 </a>
               </div>
-              <ul className="hero-fade-up mt-7 flex flex-wrap gap-x-6 gap-y-2 justify-center lg:justify-start text-[14px]" style={{ color: MUTED, listStyle: 'none', padding: 0, animationDelay: '.24s' }}>
-                {['Gratis para empezar', 'Sin tarjeta de crédito', 'Publicada en minutos'].map(t => (
-                  <li key={t} className="flex items-center gap-2"><Check size={15} aria-hidden style={{ color: OK }} />{t}</li>
-                ))}
-              </ul>
+              <p className="hero-fade-up mt-6 text-[14px]" style={{ color: MUTED, animationDelay: '.24s' }}>Gratis para empezar, sin tarjeta de crédito.</p>
             </div>
             <HeroShowcase />
           </div>
-        </section>
-
-        {/* FACTS: only things that are literally true of the product today */}
-        <section aria-label="LinkHub en cifras" style={{ background: '#fff', borderBottom: `1px solid ${LINE}` }}>
-          <dl className="mx-auto max-w-[1160px] px-5 sm:px-8 py-8 grid grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-4 text-center lg:text-left">
-            {[
-              ['0 %', 'de comisión de LinkHub sobre tus ventas'],
-              ['3', 'pasarelas de cobro a elegir'],
-              ['12', 'ejemplos por sector para probar'],
-              ['6', 'idiomas para tu página'],
-            ].map(([n, t]) => (
-              <div key={t} className="lg:border-l lg:pl-6" style={{ borderColor: LINE }}>
-                <dt className="font-bold tabular-nums" style={{ fontSize: 'clamp(28px, 3.4vw, 40px)', letterSpacing: '-0.03em', color: INK }}>{n}</dt>
-                <dd className="mt-1 text-[14px]" style={{ color: MUTED }}>{t}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         {/* STORY: the problem in one scene */}
         <section aria-labelledby="story-h" style={{ background: WARM, borderBottom: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28 grid gap-12 lg:grid-cols-2 items-center">
             <Reveal>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: MUTED }}>Lo que cambia</p>
-              <h2 id="story-h" className="mt-3 font-bold" style={{ fontSize: 'clamp(32px, 4.8vw, 54px)', lineHeight: 1.05, letterSpacing: '-0.035em' }}>
+              <h2 id="story-h" className="font-bold" style={{ fontSize: 'clamp(32px, 4.8vw, 54px)', lineHeight: 1.05, letterSpacing: '-0.035em' }}>
                 Deja de repetir las mismas respuestas
               </h2>
               <p className="mt-6 max-w-[520px] text-[18px] leading-relaxed" style={{ color: BODY }}>
                 Precio, horario, cómo llegar, si queda hueco. Tu página lo responde por ti, a cualquier hora, y la cita o el pedido te llega a WhatsApp ya ordenado.
               </p>
               <p className="mt-4 max-w-[520px] text-[18px] leading-relaxed" style={{ color: BODY }}>
-                Tú sigues cerrando el trato por chat, como siempre. Solo que ya no empiezas de cero cada vez.
+                Tú sigues cerrando el trato por chat.
               </p>
             </Reveal>
             <Story />
@@ -184,57 +162,35 @@ export default function LandingPage() {
         {/* TRY IT */}
         <LivePreview />
 
-        {/* MARQUEE OF SECTORS */}
-        <section aria-label="Sectores con ejemplo" className="py-8" style={{ background: '#fff', borderBottom: `1px solid ${LINE}` }}>
-          <div className="marquee">
-            <div className="marquee-track">
-              {[0, 1].map(copy => (
-                <ul key={copy} className={copy ? 'marquee-dup flex gap-3' : 'flex gap-3'} aria-hidden={copy ? true : undefined} style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                  {NICHES.map(n => (
-                    <li key={n.slug}>
-                      <Link href={`/ejemplos/${n.slug}`} tabIndex={copy ? -1 : undefined} className="inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[15px] font-semibold no-underline whitespace-nowrap" style={{ border: `1px solid ${LINE}`, color: INK, background: PAPER }}>
-                        <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: n.color }} />{n.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* WHO IT'S FOR */}
         <section id="rubros" aria-labelledby="rubros-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
-          <Reveal>
-            <SectionHead id="rubros-h" eyebrow="Para quién" title="Hecho para quien trabaja desde sus redes" lead="Si tus clientes te encuentran en Instagram o por recomendación, LinkHub te da un lugar profesional al que dirigirlos." />
-          </Reveal>
-          <div className="mt-12 grid gap-px rounded-2xl overflow-hidden sm:grid-cols-2 lg:grid-cols-3" style={{ background: LINE, border: `1px solid ${LINE}` }}>
-            {segments.map((s, i) => (
-              <Reveal key={s.title} delay={(i % 3) * 70} style={{ background: '#fff' }}>
-                <Link href={s.href} className="group block h-full p-7 no-underline transition-colors hover:bg-[var(--paper)]">
-                  <s.icon size={22} strokeWidth={1.75} aria-hidden />
-                  <h3 className="mt-5 text-[17px] font-semibold" style={{ color: INK }}>{s.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed" style={{ color: BODY }}>{s.text}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold" style={{ color: INK }}>Ver ejemplo <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-1" /></span>
+          <SectionHead id="rubros-h" title="LinkHub para cada tipo de negocio" lead="Si tus clientes te encuentran en Instagram o por recomendación, tu página es el sitio al que los diriges." />
+          <ul className="mt-10" style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${LINE}` }}>
+            {segments.map(s => (
+              <li key={s.title} style={{ borderBottom: `1px solid ${LINE}` }}>
+                <Link href={s.href} className="group grid gap-1 py-5 no-underline sm:grid-cols-[230px_1fr_auto] sm:items-baseline sm:gap-8">
+                  <h3 className="text-[18px] font-semibold" style={{ color: INK }}>{s.title}</h3>
+                  <p className="text-[16px] leading-relaxed" style={{ color: BODY }}>{s.text}</p>
+                  <span className="inline-flex items-center gap-1 text-[14px] font-semibold" style={{ color: INK }}>Ver ejemplo <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-1" /></span>
                 </Link>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {/* PRODUCT */}
         <section id="funciones" aria-labelledby="func-h" style={{ background: '#fff', borderBlock: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
-            <Reveal><SectionHead id="func-h" eyebrow="El producto" title="Todo lo que tu negocio necesita en un solo enlace" lead="Sin instalar nada y sin conocimientos técnicos." /></Reveal>
+            <SectionHead id="func-h" title="Editor, citas, cobros y analíticas" lead="Funciona en el navegador, sin instalar nada." />
 
             <div className="mt-16 space-y-24 lg:space-y-32">
-              <Feature icon={MonitorSmartphone} title="Un editor que se entiende a la primera"
+              <Feature title="Un editor que se entiende a la primera"
                 text="Haz clic sobre cualquier parte de tu página para editarla. Ves el resultado al instante en móvil, tableta u ordenador, y los cambios se guardan solos."
                 points={['Edición directa sobre la vista previa', 'Bloques para servicios, horarios, contacto, redes y mapa de Google', 'Se adapta a móvil y ordenador']}>
                 <Shot src="/landing/editor.webp" w={1600} h={1000} alt="Editor de LinkHub: estructura de la página a la izquierda, vista previa en el centro y ajustes del bloque a la derecha" />
               </Feature>
 
-              <Feature flip icon={CalendarClock} title="Citas y pedidos que llegan a tu WhatsApp"
+              <Feature flip title="Citas y pedidos que llegan a tu WhatsApp"
                 text="Tus clientes eligen el servicio y un horario libre, o arman su pedido, y te llega un mensaje ordenado. Tú confirmas por chat, como siempre."
                 points={['Solicitud de cita con servicios, duración y precio', 'Carrito de pedidos para catálogo o carta', 'Sin comisiones sobre tus ventas']}>
                 <div className="relative">
@@ -245,14 +201,14 @@ export default function LandingPage() {
                 </div>
               </Feature>
 
-              <Feature icon={CreditCard} title="Cobra online con la pasarela de tu país"
+              <Feature title="Cobra online con la pasarela de tu país"
                 text="Conecta tu cuenta con un asistente paso a paso. El dinero va directo a ti y puedes consultar el detalle de cada cobro cuando lo necesites."
                 points={['Mercado Pago, Stripe y Redsys (TPV de tu banco)', 'Cada cliente elige su pasarela', 'Historial completo y exportación a CSV']}
                 >
                 <Shot src="/landing/cobros.webp" w={1100} h={990} alt="Asistente de cobros de LinkHub con la elección de pasarela de pago" />
               </Feature>
 
-              <Feature flip icon={BarChart3} title="Entiende qué funciona"
+              <Feature flip title="Entiende qué funciona"
                 text="Consulta cuántas personas visitan tu página, qué enlaces y servicios generan más clics y desde qué dispositivos entran."
                 points={['Visitas y clics con comparación del periodo anterior', 'Bloques más clicados', 'Datos por página']}>
                 <Shot src="/landing/analiticas.webp" w={1200} h={900} alt="Panel de analíticas con gráfico de visitas y clics y bloques más clicados" />
@@ -264,42 +220,31 @@ export default function LandingPage() {
         {/* HOW IT WORKS */}
         <section aria-labelledby="como-h" style={{ background: INK, color: '#fff' }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
-            <Reveal>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'rgba(255,255,255,.6)' }}>Cómo funciona</p>
-              <h2 id="como-h" className="mt-3 font-bold max-w-[760px]" style={{ fontSize: 'clamp(30px, 4.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em' }}>De cero a tu primera cita en una tarde</h2>
-            </Reveal>
-            <ol className="mt-14 grid gap-px md:grid-cols-3 rounded-2xl overflow-hidden" style={{ listStyle: 'none', padding: 0, background: 'rgba(255,255,255,.14)' }}>
-              {steps.map((s, i) => (
-                <li key={s.n} style={{ background: INK }}>
-                  <Reveal delay={i * 80}>
-                    <div className="p-8 lg:p-10 h-full">
-                      <p aria-hidden className="font-bold tabular-nums" style={{ fontSize: 'clamp(56px, 7vw, 88px)', lineHeight: 1, letterSpacing: '-0.05em', color: 'rgba(255,255,255,.14)' }}>{s.n}</p>
-                      <h3 className="mt-6 text-[21px] font-semibold">{s.title}</h3>
-                      <p className="mt-3 text-[16px] leading-relaxed" style={{ color: 'rgba(255,255,255,.78)' }}>{s.text}</p>
-                    </div>
-                  </Reveal>
+            <h2 id="como-h" className="font-bold max-w-[760px]" style={{ fontSize: 'clamp(30px, 4.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em' }}>Tres pasos para publicar tu página</h2>
+            <ol className="mt-12 grid gap-10 md:grid-cols-3" style={{ listStyle: 'none', padding: 0 }}>
+              {steps.map(s => (
+                <li key={s.n} className="pt-6" style={{ borderTop: '1px solid rgba(255,255,255,.2)' }}>
+                  <h3 className="text-[21px] font-semibold">{s.title}</h3>
+                  <p className="mt-3 text-[16px] leading-relaxed" style={{ color: 'rgba(255,255,255,.78)' }}>{s.text}</p>
                 </li>
               ))}
             </ol>
-            <Reveal delay={200}>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link href="/auth" className="inline-flex items-center gap-2 rounded-full px-7 text-[16px] font-semibold no-underline" style={{ background: ACCENT, color: '#fff', height: 52 }}>Crear mi página gratis <ArrowRight size={17} aria-hidden /></Link>
-                <span className="text-[14px]" style={{ color: 'rgba(255,255,255,.65)' }}>Sin tarjeta. Publicada en minutos.</span>
-              </div>
-            </Reveal>
+            <div className="mt-12">
+              <Link href="/auth" className="inline-flex items-center gap-2 rounded-full px-7 text-[16px] font-semibold no-underline" style={{ background: ACCENT, color: '#fff', height: 52 }}>Crear mi página gratis <ArrowRight size={17} aria-hidden /></Link>
+            </div>
           </div>
         </section>
 
         {/* PRICING */}
         <section id="precios" aria-labelledby="precios-h" className="mx-auto max-w-[960px] px-5 sm:px-8 py-20 lg:py-28">
-          <Reveal><SectionHead id="precios-h" eyebrow="Precios" title="Empieza gratis. Pasa a Pro cuando lo necesites" lead="Pagas en la moneda de tu país y sin permanencia." /></Reveal>
+          <SectionHead id="precios-h" title="Plan gratuito y plan Pro" lead="Pagas en la moneda de tu país y puedes cancelar cuando quieras." />
           <Pricing />
         </section>
 
         {/* BEYOND LINK-IN-BIO */}
         <section id="diferencia" aria-labelledby="dif-h" style={{ background: '#fff', borderBlock: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
-            <Reveal><SectionHead id="dif-h" eyebrow="La diferencia" title="Más que un panel de enlaces o una tarjeta de visita" lead="Un panel de enlaces solo apunta a otros sitios. LinkHub es tu presencia completa: la gente te encuentra, te entiende y contrata sin salir de ahí." /></Reveal>
+            <SectionHead id="dif-h" title="LinkHub frente a un panel de enlaces" lead="Un panel de enlaces reúne enlaces; LinkHub añade citas, pedidos, cobros y los datos que usan Google y los asistentes de IA." />
 
             {/* Móvil: lista en vez de tabla, para que la columna de LinkHub no quede fuera de pantalla */}
             <ul className="mt-12 md:hidden rounded-2xl overflow-hidden bg-white" style={{ border: `1px solid ${LINE}`, listStyle: 'none', padding: 0 }}>
@@ -338,19 +283,16 @@ export default function LandingPage() {
               </table>
             </div>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <div className="mt-14 grid gap-10 lg:grid-cols-3">
               {[
-                { icon: Search, title: 'Te encuentran en Google', text: 'Tu página incluye datos estructurados (schema.org) adaptados a tu tipo de negocio: carta y reservas si eres restaurante, servicios y citas si eres profesional, cursos si das clases, entradas si organizas eventos.' },
-                { icon: Bot, title: 'Los asistentes de IA te entienden', text: 'Cada página publica una versión limpia para IA (llms.txt) con tus servicios, precios, horario y respuestas, y tu base de conocimiento alimenta las preguntas frecuentes.' },
-                { icon: Wallet, title: 'Se conecta con tus herramientas', text: 'Conector MCP y API para que tu chatbot o tus automatizaciones lean y gestionen tu página y tu base de conocimiento. Disponible por invitación.' },
-              ].map((c, i) => (
-                <Reveal key={c.title} delay={i * 80}>
-                  <div className="h-full rounded-2xl p-7" style={{ background: PAPER, border: `1px solid ${LINE}` }}>
-                    <c.icon size={22} strokeWidth={1.75} aria-hidden />
-                    <h3 className="mt-4 text-[18px] font-semibold">{c.title}</h3>
-                    <p className="mt-2.5 text-[15px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
-                  </div>
-                </Reveal>
+                { title: 'Te encuentran en Google', text: 'Tu página incluye datos estructurados (schema.org) según tu tipo de negocio: carta y reservas si eres restaurante, servicios y citas si eres profesional, cursos si das clases, entradas si organizas eventos.' },
+                { title: 'Los asistentes de IA te leen', text: 'Cada página publica una versión limpia (llms.txt) con tus servicios, precios, horario y respuestas; tu base de conocimiento alimenta las preguntas frecuentes.' },
+                { title: 'Conector MCP y API', text: 'Para que tu chatbot o tus automatizaciones lean y gestionen tu página y tu base de conocimiento. Disponible por invitación.' },
+              ].map(c => (
+                <div key={c.title} className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
+                  <h3 className="text-[18px] font-semibold">{c.title}</h3>
+                  <p className="mt-2.5 text-[15px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -358,12 +300,12 @@ export default function LandingPage() {
 
         {/* EXAMPLES */}
         <section aria-labelledby="ejemplos-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-24">
-          <Reveal>
+          <div>
             <div className="flex flex-wrap items-end justify-between gap-5">
-              <SectionHead id="ejemplos-h" eyebrow="Ejemplos" title="Pruébalo con una página de tu sector" lead="Doce ejemplos interactivos con datos ficticios de España, Argentina y México. Pide una cita, arma un pedido, abre las preguntas." />
+              <SectionHead id="ejemplos-h" title="Pruébalo con una página de tu sector" lead="Doce ejemplos interactivos con datos ficticios de España, Argentina y México. Pide una cita, arma un pedido, abre las preguntas." />
               <Link href="/ejemplos" className="inline-flex items-center gap-2 rounded-full px-6 text-[15px] font-semibold no-underline hover:bg-white" style={{ height: 48, border: `1.5px solid ${LINE}`, color: INK }}>Ver todos los ejemplos <ArrowRight size={16} aria-hidden /></Link>
             </div>
-          </Reveal>
+          </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {NICHES.slice(0, 8).map(n => (
               <Link key={n.slug} href={`/ejemplos/${n.slug}`} className="group flex items-center justify-between gap-3 rounded-xl bg-white px-5 py-4 no-underline transition-colors hover:bg-[var(--paper)]" style={{ border: `1px solid ${LINE}`, color: INK }}>
@@ -374,24 +316,18 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* CONTROL / ONBOARDING / GATEWAYS */}
+        {/* CONTROL */}
         <section aria-labelledby="control-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
-          <Reveal><SectionHead id="control-h" eyebrow="Tú decides" title="Control total sobre tu página, desde el primer día" lead="Sin depender de un desarrollador ni de una agencia." /></Reveal>
-          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+          <SectionHead id="control-h" title="Tus datos y tu página son tuyos" />
+          <div className="mt-10 grid gap-10 lg:grid-cols-2">
             {[
-              { icon: SlidersHorizontal, title: 'Tú mandas sobre tu página', text: 'Editas contenido, diseño, idiomas y enlaces cuando quieras, sin pedir permiso. Tus contactos y tus datos son tuyos y puedes exportarlos.', items: ['Edición sin límites y guardado automático', 'Exporta tus contactos y tus cobros a CSV'] },
-              { icon: LifeBuoy, title: 'Puesta en marcha asistida', text: 'Un asistente te guía paso a paso para crear tu página y conectar tus cobros, y te acompañamos si te atascas.', items: ['Plantillas por tipo de negocio', 'Asistente de cobros en 3 pasos', 'Soporte por correo'] },
-            ].map((c, i) => (
-              <Reveal key={c.title} delay={i * 80}>
-                <div className="h-full rounded-2xl p-8" style={{ background: '#fff', border: `1px solid ${LINE}` }}>
-                  <c.icon size={24} strokeWidth={1.75} aria-hidden />
-                  <h3 className="mt-5 text-[19px] font-semibold">{c.title}</h3>
-                  <p className="mt-3 text-[15.5px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
-                  <ul className="mt-5 space-y-2.5" style={{ listStyle: 'none', padding: 0 }}>
-                    {c.items.map(it => <li key={it} className="flex gap-3 text-[15px]" style={{ color: BODY }}><Check size={17} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: OK }} />{it}</li>)}
-                  </ul>
-                </div>
-              </Reveal>
+              { title: 'Edición y exportación', text: 'Editas contenido, diseño, idiomas y enlaces cuando quieras, con guardado automático. Tus contactos y tus cobros se exportan a CSV.' },
+              { title: 'Puesta en marcha asistida', text: 'Un asistente te guía para crear tu página y conectar tus cobros en 3 pasos, con plantillas por tipo de negocio. Si te atascas, escríbenos por correo.' },
+            ].map(c => (
+              <div key={c.title} className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
+                <h3 className="text-[19px] font-semibold">{c.title}</h3>
+                <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
+              </div>
             ))}
           </div>
         </section>
@@ -399,20 +335,18 @@ export default function LandingPage() {
         {/* MARKETS */}
         <section aria-labelledby="mercados-h" style={{ background: '#fff', borderBlock: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-24">
-            <Reveal><SectionHead id="mercados-h" eyebrow="Mercados" title="Pensado para España y Latinoamérica" lead="Cada mercado paga y se comunica a su manera. LinkHub se adapta." /></Reveal>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
+            <SectionHead id="mercados-h" title="España y Latinoamérica" lead="Cobros en moneda local y WhatsApp como canal de ventas." />
+            <div className="mt-10 grid gap-10 md:grid-cols-2">
               {[
                 { t: 'España', items: ['Cobros en euros con Redsys (TPV de tu banco) o Stripe', 'Pensado para autónomos y profesionales', 'WhatsApp como canal de citas y pedidos'] },
                 { t: 'Latinoamérica', items: ['Cobros con Mercado Pago en moneda local', 'Pesos argentinos, mexicanos, chilenos, colombianos y más', 'WhatsApp como canal de ventas y atención'] },
-              ].map((m, i) => (
-                <Reveal key={m.t} delay={i * 80}>
-                  <div className="h-full rounded-2xl p-8" style={{ border: `1px solid ${LINE}`, background: PAPER }}>
-                    <h3 className="text-[20px] font-semibold">{m.t}</h3>
-                    <ul className="mt-5 space-y-3" style={{ listStyle: 'none', padding: 0 }}>
-                      {m.items.map(it => <li key={it} className="flex gap-3 text-[16px]" style={{ color: BODY }}><Check size={18} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: OK }} />{it}</li>)}
-                    </ul>
-                  </div>
-                </Reveal>
+              ].map(m => (
+                <div key={m.t} className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
+                  <h3 className="text-[20px] font-semibold">{m.t}</h3>
+                  <ul className="mt-4 space-y-2.5" style={{ listStyle: 'none', padding: 0 }}>
+                    {m.items.map(it => <li key={it} className="text-[16px]" style={{ color: BODY }}>{it}</li>)}
+                  </ul>
+                </div>
               ))}
             </div>
             <p className="mt-6 text-[13.5px]" style={{ color: MUTED }}>Mercado Pago, Stripe y Redsys son marcas de sus respectivos titulares. La disponibilidad de cada pasarela depende de tu país y se está activando de forma gradual.</p>
@@ -422,27 +356,22 @@ export default function LandingPage() {
 
         {/* LISTENING */}
         <section id="escuchamos" aria-labelledby="escuchamos-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-24">
-          <Reveal>
-            <SectionHead id="escuchamos-h" eyebrow="Escuchamos tus necesidades" title="Lo próximo lo decides tú" lead="Estamos estudiando estas funciones. Los clientes votan desde su panel y construimos primero lo que más piden." />
-          </Reveal>
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" style={{ listStyle: 'none', padding: 0 }}>
-            {ROADMAP.map((r, i) => (
-              <li key={r.id}><Reveal delay={(i % 3) * 70} className="h-full">
-                <div className="h-full rounded-2xl p-6" style={{ background: '#fff', border: `1px solid ${LINE}` }}>
-                  <span aria-hidden className="text-2xl">{r.icon}</span>
-                  <h3 className="mt-3 text-[16px] font-semibold" style={{ color: INK }}>{r.title} <span className="ml-1 align-middle text-[11px] font-semibold rounded-full px-2 py-0.5" style={{ background: '#F2F3F4', color: MUTED }}>En estudio</span></h3>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed" style={{ color: BODY }}>{r.text}</p>
-                </div>
-              </Reveal></li>
+          <SectionHead id="escuchamos-h" title="Funciones en estudio" lead="Los clientes votan desde su panel y construimos primero lo que más piden." />
+          <dl className="mt-10 grid gap-x-12 sm:grid-cols-2" style={{ borderTop: `1px solid ${LINE}` }}>
+            {ROADMAP.map(r => (
+              <div key={r.id} className="py-4" style={{ borderBottom: `1px solid ${LINE}` }}>
+                <dt className="text-[16px] font-semibold" style={{ color: INK }}>{r.title}</dt>
+                <dd className="mt-1 text-[14.5px] leading-relaxed" style={{ color: BODY }}>{r.text}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
           <p className="mt-6 text-[14px]" style={{ color: MUTED }}>¿Te falta algo? Cuéntanos qué necesitas en <a href="mailto:hola@linkhub.johelpastorino.com" className="underline">hola@linkhub.johelpastorino.com</a>.</p>
         </section>
 
         {/* FAQ */}
         <section id="faq" aria-labelledby="faq-h" style={{ background: '#fff', borderBlock: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[780px] px-5 sm:px-8 py-20 lg:py-24">
-            <Reveal><SectionHead id="faq-h" eyebrow="Preguntas frecuentes" title="Lo que suelen preguntarnos" /></Reveal>
+            <SectionHead id="faq-h" title="Preguntas frecuentes" />
             <div className="mt-10" style={{ borderTop: `1px solid ${LINE}` }}>
               {faqs.map(f => (
                 <details key={f.q} className="group" style={{ borderBottom: `1px solid ${LINE}` }}>
@@ -507,31 +436,26 @@ export default function LandingPage() {
   )
 }
 
-function SectionHead({ id, eyebrow, title, lead }: { id: string; eyebrow: string; title: string; lead?: string }) {
+function SectionHead({ id, title, lead }: { id: string; title: string; lead?: string }) {
   return (
     <div className="max-w-[720px]">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: MUTED }}>{eyebrow}</p>
-      <h2 id={id} className="mt-3 font-bold" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.12, letterSpacing: '-0.03em' }}>{title}</h2>
+      <h2 id={id} className="font-bold" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.12, letterSpacing: '-0.03em' }}>{title}</h2>
       {lead && <p className="mt-4 text-[18px] leading-relaxed" style={{ color: BODY }}>{lead}</p>}
     </div>
   )
 }
 
-function Feature({ icon: Icon, title, text, points, note, flip, children }: { icon: typeof ShoppingBag; title: string; text: string; points: string[]; note?: string; flip?: boolean; children: React.ReactNode }) {
+function Feature({ title, text, points, flip, children }: { title: string; text: string; points: string[]; flip?: boolean; children: React.ReactNode }) {
   return (
     <div className="grid gap-10 lg:gap-16 lg:grid-cols-2 items-center">
-      <Reveal className={flip ? 'lg:order-2' : ''}>
-        <div className="max-w-[500px]">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: PAPER, border: `1px solid ${LINE}` }}><Icon size={22} strokeWidth={1.75} aria-hidden /></span>
-          <h3 className="mt-5 font-bold" style={{ fontSize: 'clamp(24px, 2.6vw, 30px)', lineHeight: 1.15, letterSpacing: '-0.025em' }}>{title}</h3>
-          <p className="mt-4 text-[17px] leading-relaxed" style={{ color: BODY }}>{text}</p>
-          <ul className="mt-6 space-y-3" style={{ listStyle: 'none', padding: 0 }}>
-            {points.map(p => <li key={p} className="flex gap-3 text-[16px]" style={{ color: BODY }}><Check size={18} aria-hidden className="flex-shrink-0 mt-0.5" style={{ color: OK }} />{p}</li>)}
-          </ul>
-          {note && <p className="mt-4 text-[14px]" style={{ color: MUTED }}>{note}</p>}
-        </div>
-      </Reveal>
-      <Reveal delay={90} className={flip ? 'lg:order-1' : ''}>{children}</Reveal>
+      <div className={`max-w-[500px] ${flip ? 'lg:order-2' : ''}`}>
+        <h3 className="font-bold" style={{ fontSize: 'clamp(24px, 2.6vw, 30px)', lineHeight: 1.15, letterSpacing: '-0.025em' }}>{title}</h3>
+        <p className="mt-4 text-[17px] leading-relaxed" style={{ color: BODY }}>{text}</p>
+        <ul className="mt-6" style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${LINE}` }}>
+          {points.map(p => <li key={p} className="py-3 text-[15.5px]" style={{ color: BODY, borderBottom: `1px solid ${LINE}` }}>{p}</li>)}
+        </ul>
+      </div>
+      <div className={flip ? 'lg:order-1' : ''}>{children}</div>
     </div>
   )
 }

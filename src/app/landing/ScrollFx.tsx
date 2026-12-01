@@ -6,41 +6,11 @@ const R = '#E8150A'
 const INK = '#111314'
 const MUTED = '#4A4E52'
 
-// One shared observer for every <Reveal>: cheap even with dozens of targets.
-let observer: IntersectionObserver | null = null
-function getObserver() {
-  if (!observer && typeof IntersectionObserver !== 'undefined') {
-    observer = new IntersectionObserver(entries => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add('in')
-          observer?.unobserve(e.target)
-        }
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
-  }
-  return observer
-}
-
-// Fades + lifts its children in when they scroll into view. Without JS or with
-// reduced motion the content is simply visible (see .reveal in globals.css).
-export function Reveal({ children, delay = 0, style, className = '' }: {
+// Kept as a plain wrapper: content is simply visible, nothing fades in on scroll.
+export function Reveal({ children, style, className = '' }: {
   children: ReactNode; delay?: number; style?: CSSProperties; className?: string
 }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const el = ref.current
-    const io = getObserver()
-    if (!el) return
-    if (!io) { el.classList.add('in'); return }
-    io.observe(el)
-    return () => io.unobserve(el)
-  }, [])
-  return (
-    <div ref={ref} className={`reveal ${className}`} style={{ ...style, transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  )
+  return <div className={className} style={style}>{children}</div>
 }
 
 // Moves its children at a fraction of the scroll speed (a subtle depth cue).
