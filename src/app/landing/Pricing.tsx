@@ -37,7 +37,7 @@ export function Pricing() {
       <div role="radiogroup" aria-label="Tu país" className="mt-8 inline-flex flex-wrap gap-1 p-1 rounded-full" style={{ background: 'rgba(17,19,20,.06)' }}>
         {REGIONS.map(r => (
           <button key={r.id} role="radio" aria-checked={r.id === region.id} onClick={() => chooseRegion(r.id)}
-            className="px-4 py-2 rounded-full text-[14px] font-semibold transition-colors"
+            className="px-4 min-h-11 rounded-full text-[14px] font-semibold transition-colors"
             style={{ background: r.id === region.id ? '#fff' : 'transparent', color: r.id === region.id ? INK : MUTED, boxShadow: r.id === region.id ? '0 1px 3px rgba(17,19,20,.15)' : 'none' }}>
             {r.label}
           </button>

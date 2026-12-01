@@ -98,7 +98,7 @@ export function LandingNav() {
       boxShadow: scrolled ? '0 1px 0 rgba(26,27,28,0.08)' : 'none',
     }}>
       <nav aria-label="Principal" style={{ maxWidth: 1180, margin: '0 auto', padding: '12px 24px', display: 'flex', alignItems: 'center', gap: 28 }}>
-        <Link href="/" style={{ fontSize: 21, fontWeight: 700, color: INK, textDecoration: 'none', marginRight: 'auto' }}>
+        <Link href="/" style={{ fontSize: 21, fontWeight: 700, color: INK, textDecoration: 'none', marginRight: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center' }}>
           Link<span style={{ color: R }}>Hub</span>
         </Link>
         <div className="hidden md:flex" style={{ gap: 24 }}>
@@ -107,7 +107,7 @@ export function LandingNav() {
           ))}
         </div>
         <Link href="/auth" className="hidden sm:inline" style={{ fontSize: 14, fontWeight: 500, color: MUTED, textDecoration: 'none' }}>Iniciar sesión</Link>
-        <Link href="/auth" style={{ fontSize: 14, fontWeight: 600, color: '#fff', background: INK, padding: '10px 20px', borderRadius: 999, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+        <Link href="/auth" style={{ fontSize: 14, fontWeight: 600, color: '#fff', background: INK, padding: '0 20px', minHeight: 44, display: 'inline-flex', alignItems: 'center', borderRadius: 999, textDecoration: 'none', whiteSpace: 'nowrap' }}>
           Empezar gratis
         </Link>
       </nav>

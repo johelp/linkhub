@@ -68,7 +68,7 @@ export function AppointmentRequest({ block, lang, pc, pageName, editing, preview
     fontFamily: 'inherit', color: INK, background: '#fff', outline: 'none', boxSizing: 'border-box',
   }
   const chip = (active: boolean): React.CSSProperties => ({
-    padding: '8px 12px', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0, transition: 'background .15s, color .15s, border-color .15s, transform .1s',
+    padding: '0 12px', minHeight: 44, borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit', flexShrink: 0, transition: 'background .15s, color .15s, border-color .15s, transform .1s',
     border: `1.5px solid ${active ? pc : BORDER}`, background: active ? pc : '#fff', color: active ? '#fff' : INK,
   })
   const label: React.CSSProperties = { fontSize: 11, fontWeight: 700, color: '#6B6E71', letterSpacing: '.8px', textTransform: 'uppercase', margin: '14px 0 6px' }

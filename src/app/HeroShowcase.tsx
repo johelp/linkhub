@@ -42,7 +42,7 @@ export function HeroShowcase() {
       <div role="tablist" aria-label="Ejemplos" className="mt-6 inline-flex p-1 rounded-full" style={{ background: 'rgba(17,19,20,.06)' }}>
         {HERO_EXAMPLES.map((ex, i) => (
           <button key={ex.page.id} role="tab" aria-selected={i === index} onClick={() => { setIndex(i); setPaused(true) }}
-            className="px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-colors"
+            className="px-3.5 min-h-11 rounded-full text-[13px] font-semibold transition-colors"
             style={{ background: i === index ? '#fff' : 'transparent', color: i === index ? INK : '#5B6064', boxShadow: i === index ? '0 1px 3px rgba(17,19,20,.15)' : 'none' }}>
             {ex.label}
           </button>

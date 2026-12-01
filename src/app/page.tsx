@@ -51,6 +51,19 @@ const steps = [
   { n: '03', title: 'Compártela y empieza a recibir', text: 'Ponla en tu biografía de Instagram, en WhatsApp o imprime el QR. Las citas y pedidos llegan a tu móvil.' },
 ]
 
+const COMPARE: [string, boolean | string, boolean | string][] = [
+  ['Reunir tus enlaces y redes', true, true],
+  ['Guardar tu contacto en la agenda (vCard)', true, true],
+  ['Citas con horarios libres y pedidos con carrito', false, true],
+  ['Cobros online con tu pasarela', false, true],
+  ['Aparecer en Google con datos estructurados según tu tipo de negocio', false, true],
+  ['Que los asistentes de IA entiendan y recomienden tu negocio', false, true],
+  ['Base de conocimiento y preguntas frecuentes', false, true],
+  ['Mapa de Google, horario en vivo y ficha local', false, true],
+  ['Analíticas de visitas y clics por bloque', 'Básicas', true],
+  ['Conector para asistentes de IA (MCP) y API propia', false, 'Por invitación'],
+]
+
 const faqs = [
   { q: '¿En qué se diferencia de un panel de enlaces o una tarjeta de visita?', a: 'Un panel de enlaces solo reúne enlaces. Con LinkHub tus clientes también reservan citas, hacen pedidos y pagan, y tu página incluye los datos que Google y los asistentes de IA necesitan para entender tu negocio. La tarjeta de contacto (vCard) es uno más de los módulos.' },
   { q: '¿Quién controla mi página y mis datos?', a: 'Tú. Editas todo cuando quieras, conectas tu propia pasarela de cobro y puedes exportar tus contactos y tus cobros. Si dejas LinkHub, te llevas tu información.' },
@@ -93,9 +106,9 @@ export default function LandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
 
       {/* Announcement: plain text, one link */}
-      <div style={{ background: INK, color: '#fff', textAlign: 'center', fontSize: 13, padding: '9px 16px' }}>
+      <div style={{ background: INK, color: '#fff', textAlign: 'center', fontSize: 13, padding: '2px 16px' }}>
         Lanzamiento: plan Pro gratuito para los primeros negocios.{' '}
-        <Link href={LAUNCH_OFFER_HREF} style={{ color: '#fff', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>Solicitar acceso</Link>
+        <Link href={LAUNCH_OFFER_HREF} className="inline-flex items-center min-h-11" style={{ color: '#fff', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}>Solicitar acceso</Link>
       </div>
 
       <LandingNav />
@@ -251,7 +264,22 @@ export default function LandingPage() {
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
             <Reveal><SectionHead id="dif-h" eyebrow="La diferencia" title="Más que un panel de enlaces o una tarjeta de visita" lead="Un panel de enlaces solo apunta a otros sitios. LinkHub es tu presencia completa: la gente te encuentra, te entiende y contrata sin salir de ahí." /></Reveal>
 
-            <div className="mt-12 overflow-x-auto rounded-2xl" style={{ border: `1px solid ${LINE}` }}>
+            {/* Móvil: lista en vez de tabla, para que la columna de LinkHub no quede fuera de pantalla */}
+            <ul className="mt-12 md:hidden rounded-2xl overflow-hidden bg-white" style={{ border: `1px solid ${LINE}`, listStyle: 'none', padding: 0 }}>
+              {COMPARE.map(([what, other, mine], i) => (
+                <li key={what} className="px-5 py-4" style={{ borderTop: i ? `1px solid ${LINE}` : 'none' }}>
+                  <p className="text-[15px] font-medium" style={{ color: INK }}>{what}</p>
+                  <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px]">
+                    <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: INK }}><Check size={16} aria-hidden style={{ color: '#15803D' }} />LinkHub{typeof mine === 'string' ? `: ${mine.toLowerCase()}` : ''}</span>
+                    <span className="inline-flex items-center gap-1.5" style={{ color: MUTED }}>
+                      {other === true ? <><Check size={16} aria-hidden />Panel de enlaces</> : other === false ? <><Minus size={16} aria-hidden />Panel de enlaces: no</> : <>Panel de enlaces: {String(other).toLowerCase()}</>}
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <div className="relative mt-12 hidden md:block overflow-x-auto rounded-2xl" style={{ border: `1px solid ${LINE}` }}>
               <table className="w-full min-w-[640px] text-left text-[15px]">
                 <caption className="sr-only">Comparación entre un panel de enlaces o tarjeta de contacto y LinkHub</caption>
                 <thead>
@@ -262,18 +290,7 @@ export default function LandingPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {[
-                    ['Reunir tus enlaces y redes', true, true],
-                    ['Guardar tu contacto en la agenda (vCard)', true, true],
-                    ['Citas con horarios libres y pedidos con carrito', false, true],
-                    ['Cobros online con tu pasarela', false, true],
-                    ['Aparecer en Google con datos estructurados según tu tipo de negocio', false, true],
-                    ['Que los asistentes de IA entiendan y recomienden tu negocio', false, true],
-                    ['Base de conocimiento y preguntas frecuentes', false, true],
-                    ['Mapa de Google, horario en vivo y ficha local', false, true],
-                    ['Analíticas de visitas y clics por bloque', 'Básicas', true],
-                    ['Conector para asistentes de IA (MCP) y API propia', false, 'Por invitación'],
-                  ].map(([what, other, mine]) => (
+                  {COMPARE.map(([what, other, mine]) => (
                     <tr key={String(what)} style={{ borderTop: `1px solid ${LINE}` }}>
                       <th scope="row" className="px-5 py-4 font-medium" style={{ color: INK }}>{what}</th>
                       <td className="px-5 py-4">{other === true ? <><Check size={18} aria-hidden style={{ color: '#15803D' }} /><span className="sr-only">Sí</span></> : other === false ? <><Minus size={18} aria-hidden style={{ color: '#9AA0A5' }} /><span className="sr-only">No</span></> : <span style={{ color: MUTED }}>{other}</span>}</td>
@@ -533,8 +550,8 @@ function FooterCol({ title, links }: { title: string; links: [string, string][] 
   return (
     <div>
       <p className="font-semibold">{title}</p>
-      <ul className="mt-4 space-y-2.5" style={{ listStyle: 'none', padding: 0 }}>
-        {links.map(([label, href]) => <li key={label}><Link href={href} className="no-underline hover:underline" style={{ color: MUTED }}>{label}</Link></li>)}
+      <ul className="mt-2" style={{ listStyle: 'none', padding: 0 }}>
+        {links.map(([label, href]) => <li key={label}><Link href={href} className="inline-flex items-center min-h-11 no-underline hover:underline" style={{ color: MUTED }}>{label}</Link></li>)}
       </ul>
     </div>
   )
