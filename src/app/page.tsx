@@ -182,6 +182,9 @@ export default function LandingPage() {
           </div>
         </section>
 
+        {/* TRY IT */}
+        <LivePreview />
+
         {/* MARQUEE OF SECTORS */}
         <section aria-label="Sectores con ejemplo" className="py-8" style={{ background: '#fff', borderBottom: `1px solid ${LINE}` }}>
           <div className="marquee">
@@ -257,6 +260,41 @@ export default function LandingPage() {
               </Feature>
             </div>
           </div>
+        </section>
+
+        {/* HOW IT WORKS */}
+        <section aria-labelledby="como-h" style={{ background: INK, color: '#fff' }}>
+          <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
+            <Reveal>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'rgba(255,255,255,.6)' }}>Cómo funciona</p>
+              <h2 id="como-h" className="mt-3 font-bold max-w-[760px]" style={{ fontSize: 'clamp(30px, 4.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em' }}>De cero a tu primera cita en una tarde</h2>
+            </Reveal>
+            <ol className="mt-14 grid gap-px md:grid-cols-3 rounded-2xl overflow-hidden" style={{ listStyle: 'none', padding: 0, background: 'rgba(255,255,255,.14)' }}>
+              {steps.map((s, i) => (
+                <li key={s.n} style={{ background: INK }}>
+                  <Reveal delay={i * 80}>
+                    <div className="p-8 lg:p-10 h-full">
+                      <p aria-hidden className="font-bold tabular-nums" style={{ fontSize: 'clamp(56px, 7vw, 88px)', lineHeight: 1, letterSpacing: '-0.05em', color: 'rgba(255,255,255,.14)' }}>{s.n}</p>
+                      <h3 className="mt-6 text-[21px] font-semibold">{s.title}</h3>
+                      <p className="mt-3 text-[16px] leading-relaxed" style={{ color: 'rgba(255,255,255,.78)' }}>{s.text}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+            <Reveal delay={200}>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <Link href="/auth" className="inline-flex items-center gap-2 rounded-full px-7 text-[16px] font-semibold no-underline" style={{ background: ACCENT, color: '#fff', height: 52 }}>Crear mi página gratis <ArrowRight size={17} aria-hidden /></Link>
+                <span className="text-[14px]" style={{ color: 'rgba(255,255,255,.65)' }}>Sin tarjeta. Publicada en minutos.</span>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* PRICING */}
+        <section id="precios" aria-labelledby="precios-h" className="mx-auto max-w-[960px] px-5 sm:px-8 py-20 lg:py-28">
+          <Reveal><SectionHead id="precios-h" eyebrow="Precios" title="Empieza gratis. Pasa a Pro cuando lo necesites" lead="Pagas en la moneda de tu país y sin permanencia." /></Reveal>
+          <Pricing />
         </section>
 
         {/* BEYOND LINK-IN-BIO */}
@@ -361,38 +399,6 @@ export default function LandingPage() {
           <p className="mt-6 text-[13.5px]" style={{ color: MUTED }}>Mercado Pago, Stripe y Redsys son marcas de sus respectivos titulares. La disponibilidad de cada pasarela depende de tu país y se está activando de forma gradual.</p>
         </section>
 
-        {/* TRY IT */}
-        <LivePreview />
-
-        {/* HOW IT WORKS */}
-        <section aria-labelledby="como-h" style={{ background: INK, color: '#fff' }}>
-          <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
-            <Reveal>
-              <p className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: 'rgba(255,255,255,.6)' }}>Cómo funciona</p>
-              <h2 id="como-h" className="mt-3 font-bold max-w-[760px]" style={{ fontSize: 'clamp(30px, 4.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em' }}>De cero a tu primera cita en una tarde</h2>
-            </Reveal>
-            <ol className="mt-14 grid gap-px md:grid-cols-3 rounded-2xl overflow-hidden" style={{ listStyle: 'none', padding: 0, background: 'rgba(255,255,255,.14)' }}>
-              {steps.map((s, i) => (
-                <li key={s.n} style={{ background: INK }}>
-                  <Reveal delay={i * 80}>
-                    <div className="p-8 lg:p-10 h-full">
-                      <p aria-hidden className="font-bold tabular-nums" style={{ fontSize: 'clamp(56px, 7vw, 88px)', lineHeight: 1, letterSpacing: '-0.05em', color: 'rgba(255,255,255,.14)' }}>{s.n}</p>
-                      <h3 className="mt-6 text-[21px] font-semibold">{s.title}</h3>
-                      <p className="mt-3 text-[16px] leading-relaxed" style={{ color: 'rgba(255,255,255,.78)' }}>{s.text}</p>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
-            <Reveal delay={200}>
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <Link href="/auth" className="inline-flex items-center gap-2 rounded-full px-7 text-[16px] font-semibold no-underline" style={{ background: ACCENT, color: '#fff', height: 52 }}>Crear mi página gratis <ArrowRight size={17} aria-hidden /></Link>
-                <span className="text-[14px]" style={{ color: 'rgba(255,255,255,.65)' }}>Sin tarjeta. Publicada en minutos.</span>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
         {/* MARKETS */}
         <section aria-labelledby="mercados-h" style={{ background: '#fff', borderBlock: `1px solid ${LINE}` }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-24">
@@ -414,12 +420,6 @@ export default function LandingPage() {
             </div>
             <p className="mt-6 flex items-center gap-2 text-[14px]" style={{ color: MUTED }}><Languages size={16} aria-hidden />Tu página puede mostrarse en varios idiomas, útil si atiendes a turistas o clientes internacionales.</p>
           </div>
-        </section>
-
-        {/* PRICING */}
-        <section id="precios" aria-labelledby="precios-h" className="mx-auto max-w-[960px] px-5 sm:px-8 py-20 lg:py-28">
-          <Reveal><SectionHead id="precios-h" eyebrow="Precios" title="Empieza gratis. Pasa a Pro cuando lo necesites" lead="Pagas en la moneda de tu país y sin permanencia." /></Reveal>
-          <Pricing />
         </section>
 
         {/* LISTENING */}
