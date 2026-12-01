@@ -14,11 +14,11 @@ import { VERTICALS } from '@/lib/verticals'
 import { NICHES } from '@/lib/examples'
 
 export const metadata: Metadata = {
-  title: 'LinkHub — Tu presencia profesional sin necesidad de una web',
+  title: 'LinkHub — Citas, pedidos y cobros en un solo enlace',
   description: 'Reúne servicios, citas, pedidos y cobros en una sola página que compartes desde Instagram, WhatsApp o un código QR. Para autónomos y profesionales en España y Latinoamérica.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'LinkHub — Tu presencia profesional sin necesidad de una web',
+    title: 'LinkHub — Citas, pedidos y cobros en un solo enlace',
     description: 'Citas, pedidos y cobros en una sola página para autónomos y profesionales.',
     type: 'website',
   },
@@ -81,15 +81,17 @@ const faqs = [
 // Headline split into words so each one can rise into place in sequence; the
 // key phrase gets an accent underline that draws itself afterwards.
 function HeadlineWords() {
-  const lead = ['Tu', 'presencia', 'profesional,']
-  const key = ['sin', 'necesidad', 'de', 'una', 'web']
+  const lead = ['Tus', 'clientes', 'reservan', 'y']
+  const key = ['te', 'pagan']
+  const tail = ['desde', 'un', 'solo', 'enlace']
   const word = (w: string, i: number) => (
     <span key={w + i}><span className="hw"><span style={{ ['--i' as string]: i }}>{w}</span></span>{' '}</span>
   )
   return (
     <>
       {lead.map((w, i) => word(w, i))}
-      <span className="hero-em">{key.map((w, i) => word(w, lead.length + i))}</span>
+      <span className="hero-em whitespace-nowrap">{key.map((w, i) => word(w, lead.length + i))}</span>
+      {tail.map((w, i) => word(w, lead.length + key.length + i))}
     </>
   )
 }
@@ -118,24 +120,25 @@ export default function LandingPage() {
       <main id="contenido">
         {/* HERO */}
         <section aria-labelledby="hero-h" style={{ borderBottom: `1px solid ${LINE}`, background: PAPER }}>
-          <div className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24 grid gap-14 lg:grid-cols-[1.05fr_0.95fr] items-center">
+          <div className="mx-auto max-w-[1160px] px-5 sm:px-8 pt-12 pb-14 lg:pt-16 lg:pb-20 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] items-center">
             <div className="text-center lg:text-left">
-              <p className="hero-fade-up text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: MUTED, animationDelay: '0s' }}>Para autónomos y profesionales</p>
-              <h1 id="hero-h" className="hero-fade-up mt-4 font-bold" style={{ fontSize: 'clamp(32px, 3.9vw, 48px)', lineHeight: 1.06, letterSpacing: '-0.035em', animationDelay: '.06s' }}>
+              <h1 id="hero-h" className="hero-fade-up font-bold" style={{ fontSize: 'clamp(40px, 5.6vw, 72px)', lineHeight: 1.02, letterSpacing: '-0.04em', animationDelay: '.06s' }}>
                 <HeadlineWords />
               </h1>
-              <p className="hero-fade-up mx-auto lg:mx-0 mt-6 max-w-[560px]" style={{ fontSize: 'clamp(17px, 1.6vw, 19px)', lineHeight: 1.6, color: BODY, animationDelay: '.12s' }}>
-                Reúne en una sola página tus servicios, tu agenda, tus pedidos y tus cobros. La compartes desde Instagram, WhatsApp o un código QR, y tus clientes reservan o compran sin salir de ahí.
+              <p className="hero-fade-up mx-auto lg:mx-0 mt-6 max-w-[540px]" style={{ fontSize: 'clamp(18px, 1.6vw, 20px)', lineHeight: 1.55, color: BODY, animationDelay: '.12s' }}>
+                Una página para autónomos y profesionales con tus servicios, tu agenda, tus pedidos y tus cobros. La compartes desde Instagram, WhatsApp o un código QR.
               </p>
-              <div className="hero-fade-up mt-8 flex flex-wrap gap-3 justify-center lg:justify-start" style={{ animationDelay: '.18s' }}>
-                <Link href="/auth" className="inline-flex items-center gap-2 rounded-full px-7 text-[16px] font-semibold text-white no-underline transition-colors hover:brightness-95" style={{ background: ACCENT, height: 52 }}>
-                  Crear mi página gratis <ArrowRight size={17} aria-hidden />
+              <div className="hero-fade-up mt-9 flex flex-wrap gap-3 justify-center lg:justify-start" style={{ animationDelay: '.18s' }}>
+                <Link href="/auth" className="inline-flex items-center gap-2.5 rounded-full px-9 text-[18px] font-semibold text-white no-underline transition-all hover:brightness-95 hover:-translate-y-0.5" style={{ background: ACCENT, height: 60, boxShadow: '0 14px 30px -12px rgba(232,21,10,.55)' }}>
+                  Crear mi página gratis <ArrowRight size={19} aria-hidden />
                 </Link>
-                <a href="#probar" className="inline-flex items-center rounded-full px-6 text-[16px] font-semibold no-underline transition-colors hover:bg-white" style={{ height: 52, color: INK, border: `1.5px solid ${LINE}` }}>
-                  Ver un ejemplo
+                <a href="#probar" className="inline-flex items-center rounded-full px-7 text-[17px] font-semibold no-underline transition-colors hover:bg-white" style={{ height: 60, color: INK, border: `1.5px solid ${LINE}` }}>
+                  Probar un ejemplo
                 </a>
               </div>
-              <p className="hero-fade-up mt-6 text-[14px]" style={{ color: MUTED, animationDelay: '.24s' }}>Gratis para empezar, sin tarjeta de crédito.</p>
+              <p className="hero-fade-up mt-6 text-[15px]" style={{ color: BODY, animationDelay: '.24s' }}>
+                <strong style={{ color: INK }}>0 % de comisión</strong> de LinkHub sobre tus ventas.<br />Cobras con Mercado Pago, Stripe o Redsys. Gratis, sin tarjeta.
+              </p>
             </div>
             <HeroShowcase />
           </div>
@@ -216,6 +219,14 @@ export default function LandingPage() {
             </div>
           </div>
         </section>
+
+        <section aria-label="Crear tu página" style={{ background: PAPER, borderBottom: `1px solid ${LINE}` }}>
+          <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-12 flex flex-wrap items-center justify-between gap-6">
+            <p className="max-w-[560px] text-[22px] font-semibold leading-snug" style={{ letterSpacing: '-0.02em' }}>Tu enlace queda listo al instante. Empieza gratis y cámbialo cuando quieras.</p>
+            <Link href="/auth" className="inline-flex items-center gap-2.5 rounded-full px-8 text-[17px] font-semibold text-white no-underline transition-all hover:brightness-95 hover:-translate-y-0.5" style={{ background: ACCENT, height: 56 }}>Crear mi página gratis <ArrowRight size={18} aria-hidden /></Link>
+          </div>
+        </section>
+
 
         {/* HOW IT WORKS */}
         <section aria-labelledby="como-h" style={{ background: INK, color: '#fff' }}>
@@ -401,14 +412,12 @@ export default function LandingPage() {
         </section>
 
         {/* CLOSING CTA */}
-        <section id="empezar" aria-labelledby="cta-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 pb-20 lg:pb-28">
-          <Reveal>
-            <div className="rounded-3xl px-6 py-16 sm:py-20 text-center" style={{ background: INK, color: '#fff' }}>
-              <h2 id="cta-h" className="font-bold mx-auto max-w-[640px]" style={{ fontSize: 'clamp(28px, 4vw, 42px)', lineHeight: 1.1, letterSpacing: '-0.03em' }}>Crea tu página profesional hoy</h2>
-              <p className="mt-4 mx-auto max-w-[480px] text-[17px]" style={{ color: 'rgba(255,255,255,.75)' }}>Gratis para empezar, sin tarjeta. Cuando tu negocio crezca, pasas a Pro.</p>
-              <Link href="/auth" className="mt-8 inline-flex items-center gap-2 rounded-full px-8 text-[16px] font-semibold text-white no-underline hover:brightness-95" style={{ background: ACCENT, height: 52 }}>Crear mi página gratis <ArrowRight size={17} aria-hidden /></Link>
-            </div>
-          </Reveal>
+        <section id="empezar" aria-labelledby="cta-h" style={{ background: ACCENT, color: '#fff' }}>
+          <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28 text-center">
+            <h2 id="cta-h" className="font-bold mx-auto max-w-[820px]" style={{ fontSize: 'clamp(34px, 5.4vw, 64px)', lineHeight: 1.03, letterSpacing: '-0.04em' }}>Crea tu página y empieza a recibir citas y pedidos</h2>
+            <p className="mt-5 mx-auto max-w-[520px] text-[18px]" style={{ color: 'rgba(255,255,255,.9)' }}>Gratis para empezar, sin tarjeta. Pasas a Pro cuando lo necesites.</p>
+            <Link href="/auth" className="mt-9 inline-flex items-center gap-2.5 rounded-full px-10 text-[18px] font-semibold no-underline transition-transform hover:-translate-y-0.5" style={{ background: '#fff', color: INK, height: 60 }}>Crear mi página gratis <ArrowRight size={19} aria-hidden /></Link>
+          </div>
         </section>
       </main>
 
@@ -439,7 +448,7 @@ export default function LandingPage() {
 function SectionHead({ id, title, lead }: { id: string; title: string; lead?: string }) {
   return (
     <div className="max-w-[720px]">
-      <h2 id={id} className="font-bold" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.12, letterSpacing: '-0.03em' }}>{title}</h2>
+      <h2 id={id} className="font-bold" style={{ fontSize: 'clamp(30px, 4.4vw, 52px)', lineHeight: 1.06, letterSpacing: '-0.035em' }}>{title}</h2>
       {lead && <p className="mt-4 text-[18px] leading-relaxed" style={{ color: BODY }}>{lead}</p>}
     </div>
   )
