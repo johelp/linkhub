@@ -228,3 +228,12 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .marquee-dup { display: none; }
 }
+
+/* Landing: product viewer + chained entrance */
+.tab-body { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease; }
+.tab-body[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+.tab-shot { opacity: 0; transform: scale(.985) translateY(8px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.tab-shot[data-open="true"] { opacity: 1; transform: none; pointer-events: auto; }
+.tab-progress { position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: #E8150A; transform-origin: 0 50%; animation: tabFill linear both; }
+@keyframes tabFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .tab-body, .tab-shot { transition: none; } .tab-progress { display: none; } }

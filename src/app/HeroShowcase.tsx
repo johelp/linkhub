@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { HERO_EXAMPLES } from './demoPage'
-import { CalendarCheck, ShoppingBag, CreditCard } from 'lucide-react'
+import { CalendarCheck, ShoppingBag, CreditCard, Pause, Play } from 'lucide-react'
 import { PageView } from './p/[slug]/PageView'
 
 const INK = '#111314'
@@ -11,12 +11,13 @@ const INK = '#111314'
 export function HeroShowcase() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [manual, setManual] = useState(false)
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (paused || manual || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = setInterval(() => setIndex(i => (i + 1) % HERO_EXAMPLES.length), 6000)
     return () => clearInterval(id)
-  }, [paused])
+  }, [paused, manual])
 
   return (
     <div className="relative flex flex-col items-center" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
@@ -41,13 +42,16 @@ export function HeroShowcase() {
       </div>
       <div role="tablist" aria-label="Ejemplos" className="mt-6 inline-flex p-1 rounded-full" style={{ background: 'rgba(17,19,20,.06)' }}>
         {HERO_EXAMPLES.map((ex, i) => (
-          <button key={ex.page.id} role="tab" aria-selected={i === index} onClick={() => { setIndex(i); setPaused(true) }}
+          <button key={ex.page.id} role="tab" aria-selected={i === index} onClick={() => { setIndex(i); setManual(true) }}
             className="px-3.5 min-h-11 rounded-full text-[13px] font-semibold transition-colors"
             style={{ background: i === index ? '#fff' : 'transparent', color: i === index ? INK : '#5B6064', boxShadow: i === index ? '0 1px 3px rgba(17,19,20,.15)' : 'none' }}>
             {ex.label}
           </button>
         ))}
       </div>
+      <button type="button" onClick={() => setManual(m => !m)} aria-pressed={manual} className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold" style={{ minHeight: 44, color: '#5B6064' }}>
+        {manual ? <><Play size={14} aria-hidden /> Reanudar</> : <><Pause size={14} aria-hidden /> Pausar</>}
+      </button>
     </div>
   )
 }

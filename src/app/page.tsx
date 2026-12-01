@@ -1,13 +1,13 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import type { Metadata } from 'next'
 import { ArrowRight, Check, QrCode, Languages, Minus } from 'lucide-react'
 import { LivePreview } from './LivePreview'
-import { Reveal, LandingNav, StickyCta } from './landing/ScrollFx'
+import { Reveal, Parallax, LandingNav, StickyCta } from './landing/ScrollFx'
 import { HeroShowcase } from './HeroShowcase'
 import { ROADMAP } from '@/lib/roadmap'
 import { CONTACT_EMAIL } from '@/lib/contact'
 import { Pricing } from './landing/Pricing'
+import { ProductTabs, type ProductTab } from './landing/ProductTabs'
 import { Story } from './landing/Story'
 import { QR_TOOLS } from '@/lib/qrTools'
 import { VERTICALS } from '@/lib/verticals'
@@ -64,6 +64,13 @@ const COMPARE: [string, boolean | string, boolean | string][] = [
   ['Mapa de Google, horario en vivo y ficha local', false, true],
   ['Analíticas de visitas y clics por bloque', 'Básicas', true],
   ['Conector para asistentes de IA (MCP) y API propia', false, 'Por invitación'],
+]
+
+const PRODUCT_TABS: ProductTab[] = [
+  { id: 'editor', title: 'Un editor que se entiende a la primera', text: 'Haz clic sobre cualquier parte de tu página para editarla. Ves el resultado al instante en móvil, tableta u ordenador, y los cambios se guardan solos.', points: ['Edición directa sobre la vista previa', 'Bloques de servicios, horarios, contacto, redes y mapa'], src: '/landing/editor.webp', w: 1600, h: 1000, alt: 'Editor de LinkHub: estructura de la página a la izquierda, vista previa en el centro y ajustes del bloque a la derecha' },
+  { id: 'citas', title: 'Citas y pedidos que llegan a tu WhatsApp', text: 'Tus clientes eligen el servicio y un horario libre, o arman su pedido, y te llega un mensaje ordenado. Tú confirmas por chat, como siempre.', points: ['Servicios con duración y precio', 'Carrito de pedidos para catálogo o carta', 'Sin comisiones sobre tus ventas'], src: '/landing/pagina-escritorio.webp', w: 1400, h: 875, alt: 'Página pública de una psicóloga con solicitud de cita, bono de sesiones y horario de consulta' },
+  { id: 'cobros', title: 'Cobra online con la pasarela de tu país', text: 'Conecta tu cuenta con un asistente paso a paso. El dinero va directo a ti y puedes consultar el detalle de cada cobro.', points: ['Mercado Pago, Stripe y Redsys', 'Historial y exportación a CSV'], src: '/landing/cobros.webp', w: 1100, h: 990, alt: 'Asistente de cobros de LinkHub con la elección de pasarela de pago' },
+  { id: 'analiticas', title: 'Entiende qué funciona', text: 'Consulta cuántas personas visitan tu página, qué enlaces y servicios generan más clics y desde qué dispositivos entran.', points: ['Visitas y clics con comparación del periodo anterior', 'Bloques más clicados'], src: '/landing/analiticas.webp', w: 1200, h: 900, alt: 'Panel de analíticas con gráfico de visitas y clics y bloques más clicados' },
 ]
 
 const faqs = [
@@ -140,7 +147,7 @@ export default function LandingPage() {
                 <strong style={{ color: INK }}>0 % de comisión</strong> de LinkHub sobre tus ventas.<br />Cobras con Mercado Pago, Stripe o Redsys. Gratis, sin tarjeta.
               </p>
             </div>
-            <HeroShowcase />
+            <Parallax speed={0.06}><HeroShowcase /></Parallax>
           </div>
         </section>
 
@@ -169,14 +176,14 @@ export default function LandingPage() {
         <section id="rubros" aria-labelledby="rubros-h" className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
           <SectionHead id="rubros-h" title="LinkHub para cada tipo de negocio" lead="Si tus clientes te encuentran en Instagram o por recomendación, tu página es el sitio al que los diriges." />
           <ul className="mt-10" style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${LINE}` }}>
-            {segments.map(s => (
-              <li key={s.title} style={{ borderBottom: `1px solid ${LINE}` }}>
+            {segments.map((s, i) => (
+              <li key={s.title} style={{ borderBottom: `1px solid ${LINE}` }}><Reveal delay={i * 70}>
                 <Link href={s.href} className="group grid gap-1 py-5 no-underline sm:grid-cols-[230px_1fr_auto] sm:items-baseline sm:gap-8">
                   <h3 className="text-[18px] font-semibold" style={{ color: INK }}>{s.title}</h3>
                   <p className="text-[16px] leading-relaxed" style={{ color: BODY }}>{s.text}</p>
                   <span className="inline-flex items-center gap-1 text-[14px] font-semibold" style={{ color: INK }}>Ver ejemplo <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-1" /></span>
                 </Link>
-              </li>
+              </Reveal></li>
             ))}
           </ul>
         </section>
@@ -186,36 +193,8 @@ export default function LandingPage() {
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
             <SectionHead id="func-h" title="Editor, citas, cobros y analíticas" lead="Funciona en el navegador, sin instalar nada." />
 
-            <div className="mt-16 space-y-24 lg:space-y-32">
-              <Feature title="Un editor que se entiende a la primera"
-                text="Haz clic sobre cualquier parte de tu página para editarla. Ves el resultado al instante en móvil, tableta u ordenador, y los cambios se guardan solos."
-                points={['Edición directa sobre la vista previa', 'Bloques para servicios, horarios, contacto, redes y mapa de Google', 'Se adapta a móvil y ordenador']}>
-                <Shot src="/landing/editor.webp" w={1600} h={1000} alt="Editor de LinkHub: estructura de la página a la izquierda, vista previa en el centro y ajustes del bloque a la derecha" />
-              </Feature>
-
-              <Feature flip title="Citas y pedidos que llegan a tu WhatsApp"
-                text="Tus clientes eligen el servicio y un horario libre, o arman su pedido, y te llega un mensaje ordenado. Tú confirmas por chat, como siempre."
-                points={['Solicitud de cita con servicios, duración y precio', 'Carrito de pedidos para catálogo o carta', 'Sin comisiones sobre tus ventas']}>
-                <div className="relative">
-                  <Shot src="/landing/pagina-escritorio.webp" w={1400} h={875} alt="Página pública de una psicóloga con solicitud de cita, bono de sesiones y horario de consulta" />
-                  <div className="hidden sm:block absolute -bottom-8 -right-3 lg:-right-8 w-[28%] rounded-[22px] overflow-hidden" style={{ border: `6px solid ${INK}`, boxShadow: '0 20px 50px rgba(17,19,20,.25)' }}>
-                    <Image src="/landing/pagina-movil.webp" width={640} height={1385} alt="La misma página vista en un teléfono" sizes="200px" style={{ width: '100%', height: 'auto', display: 'block' }} />
-                  </div>
-                </div>
-              </Feature>
-
-              <Feature title="Cobra online con la pasarela de tu país"
-                text="Conecta tu cuenta con un asistente paso a paso. El dinero va directo a ti y puedes consultar el detalle de cada cobro cuando lo necesites."
-                points={['Mercado Pago, Stripe y Redsys (TPV de tu banco)', 'Cada cliente elige su pasarela', 'Historial completo y exportación a CSV']}
-                >
-                <Shot src="/landing/cobros.webp" w={1100} h={990} alt="Asistente de cobros de LinkHub con la elección de pasarela de pago" />
-              </Feature>
-
-              <Feature flip title="Entiende qué funciona"
-                text="Consulta cuántas personas visitan tu página, qué enlaces y servicios generan más clics y desde qué dispositivos entran."
-                points={['Visitas y clics con comparación del periodo anterior', 'Bloques más clicados', 'Datos por página']}>
-                <Shot src="/landing/analiticas.webp" w={1200} h={900} alt="Panel de analíticas con gráfico de visitas y clics y bloques más clicados" />
-              </Feature>
+            <div className="mt-14">
+              <ProductTabs tabs={PRODUCT_TABS} />
             </div>
           </div>
         </section>
@@ -233,11 +212,11 @@ export default function LandingPage() {
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28">
             <h2 id="como-h" className="font-bold max-w-[760px]" style={{ fontSize: 'clamp(30px, 4.4vw, 48px)', lineHeight: 1.08, letterSpacing: '-0.03em' }}>Tres pasos para publicar tu página</h2>
             <ol className="mt-12 grid gap-10 md:grid-cols-3" style={{ listStyle: 'none', padding: 0 }}>
-              {steps.map(s => (
-                <li key={s.n} className="pt-6" style={{ borderTop: '1px solid rgba(255,255,255,.2)' }}>
+              {steps.map((s, i) => (
+                <li key={s.n} className="pt-6" style={{ borderTop: '1px solid rgba(255,255,255,.2)' }}><Reveal delay={i * 140}>
                   <h3 className="text-[21px] font-semibold">{s.title}</h3>
                   <p className="mt-3 text-[16px] leading-relaxed" style={{ color: 'rgba(255,255,255,.78)' }}>{s.text}</p>
-                </li>
+                </Reveal></li>
               ))}
             </ol>
             <div className="mt-12">
@@ -299,11 +278,11 @@ export default function LandingPage() {
                 { title: 'Te encuentran en Google', text: 'Tu página incluye datos estructurados (schema.org) según tu tipo de negocio: carta y reservas si eres restaurante, servicios y citas si eres profesional, cursos si das clases, entradas si organizas eventos.' },
                 { title: 'Los asistentes de IA te leen', text: 'Cada página publica una versión limpia (llms.txt) con tus servicios, precios, horario y respuestas; tu base de conocimiento alimenta las preguntas frecuentes.' },
                 { title: 'Conector MCP y API', text: 'Para que tu chatbot o tus automatizaciones lean y gestionen tu página y tu base de conocimiento. Disponible por invitación.' },
-              ].map(c => (
-                <div key={c.title} className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
+              ].map((c, i) => (
+                <Reveal key={c.title} delay={i * 110}><div className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
                   <h3 className="text-[18px] font-semibold">{c.title}</h3>
                   <p className="mt-2.5 text-[15px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
-                </div>
+                </div></Reveal>
               ))}
             </div>
           </div>
@@ -334,11 +313,11 @@ export default function LandingPage() {
             {[
               { title: 'Edición y exportación', text: 'Editas contenido, diseño, idiomas y enlaces cuando quieras, con guardado automático. Tus contactos y tus cobros se exportan a CSV.' },
               { title: 'Puesta en marcha asistida', text: 'Un asistente te guía para crear tu página y conectar tus cobros en 3 pasos, con plantillas por tipo de negocio. Si te atascas, escríbenos por correo.' },
-            ].map(c => (
-              <div key={c.title} className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
+            ].map((c, i) => (
+              <Reveal key={c.title} delay={i * 110}><div className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
                 <h3 className="text-[19px] font-semibold">{c.title}</h3>
                 <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed" style={{ color: BODY }}>{c.text}</p>
-              </div>
+              </div></Reveal>
             ))}
           </div>
         </section>
@@ -414,7 +393,7 @@ export default function LandingPage() {
         {/* CLOSING CTA */}
         <section id="empezar" aria-labelledby="cta-h" style={{ background: ACCENT, color: '#fff' }}>
           <div className="mx-auto max-w-[1160px] px-5 sm:px-8 py-20 lg:py-28 text-center">
-            <h2 id="cta-h" className="font-bold mx-auto max-w-[820px]" style={{ fontSize: 'clamp(34px, 5.4vw, 64px)', lineHeight: 1.03, letterSpacing: '-0.04em' }}>Crea tu página y empieza a recibir citas y pedidos</h2>
+            <Reveal><h2 id="cta-h" className="font-bold mx-auto max-w-[820px]" style={{ fontSize: 'clamp(34px, 5.4vw, 64px)', lineHeight: 1.03, letterSpacing: '-0.04em' }}>Crea tu página y empieza a recibir citas y pedidos</h2></Reveal>
             <p className="mt-5 mx-auto max-w-[520px] text-[18px]" style={{ color: 'rgba(255,255,255,.9)' }}>Gratis para empezar, sin tarjeta. Pasas a Pro cuando lo necesites.</p>
             <Link href="/auth" className="mt-9 inline-flex items-center gap-2.5 rounded-full px-10 text-[18px] font-semibold no-underline transition-transform hover:-translate-y-0.5" style={{ background: '#fff', color: INK, height: 60 }}>Crear mi página gratis <ArrowRight size={19} aria-hidden /></Link>
           </div>
@@ -447,33 +426,10 @@ export default function LandingPage() {
 
 function SectionHead({ id, title, lead }: { id: string; title: string; lead?: string }) {
   return (
-    <div className="max-w-[720px]">
+    <Reveal className="max-w-[720px]">
       <h2 id={id} className="font-bold" style={{ fontSize: 'clamp(30px, 4.4vw, 52px)', lineHeight: 1.06, letterSpacing: '-0.035em' }}>{title}</h2>
       {lead && <p className="mt-4 text-[18px] leading-relaxed" style={{ color: BODY }}>{lead}</p>}
-    </div>
-  )
-}
-
-function Feature({ title, text, points, flip, children }: { title: string; text: string; points: string[]; flip?: boolean; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-10 lg:gap-16 lg:grid-cols-2 items-center">
-      <div className={`max-w-[500px] ${flip ? 'lg:order-2' : ''}`}>
-        <h3 className="font-bold" style={{ fontSize: 'clamp(24px, 2.6vw, 30px)', lineHeight: 1.15, letterSpacing: '-0.025em' }}>{title}</h3>
-        <p className="mt-4 text-[17px] leading-relaxed" style={{ color: BODY }}>{text}</p>
-        <ul className="mt-6" style={{ listStyle: 'none', padding: 0, borderTop: `1px solid ${LINE}` }}>
-          {points.map(p => <li key={p} className="py-3 text-[15.5px]" style={{ color: BODY, borderBottom: `1px solid ${LINE}` }}>{p}</li>)}
-        </ul>
-      </div>
-      <div className={flip ? 'lg:order-1' : ''}>{children}</div>
-    </div>
-  )
-}
-
-function Shot({ src, w, h, alt }: { src: string; w: number; h: number; alt: string }) {
-  return (
-    <div className="overflow-hidden rounded-2xl" style={{ border: `1px solid ${LINE}`, boxShadow: '0 1px 2px rgba(17,19,20,.04), 0 24px 60px -24px rgba(17,19,20,.28)', background: '#fff' }}>
-      <Image src={src} width={w} height={h} alt={alt} sizes="(min-width: 1024px) 560px, 92vw" style={{ width: '100%', height: 'auto', display: 'block' }} />
-    </div>
+    </Reveal>
   )
 }
 

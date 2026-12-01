@@ -6,29 +6,64 @@ const R = '#E8150A'
 const INK = '#111314'
 const MUTED = '#4A4E52'
 
-// Kept as a plain wrapper: content is simply visible, nothing fades in on scroll.
-export function Reveal({ children, style, className = '' }: {
-  children: ReactNode; delay?: number; style?: CSSProperties; className?: string
-}) {
-  return <div className={className} style={style}>{children}</div>
+// One shared observer for every <Reveal>: cheap even with dozens of targets.
+let observer: IntersectionObserver | null = null
+function getObserver() {
+  if (!observer && typeof IntersectionObserver !== 'undefined') {
+    observer = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('in'); observer?.unobserve(e.target) }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
+  }
+  return observer
 }
 
-// Moves its children at a fraction of the scroll speed (a subtle depth cue).
-// Runs in a single rAF-throttled listener and is disabled for reduced motion.
-export function Parallax({ children, speed = 0.12, style }: { children: ReactNode; speed?: number; style?: CSSProperties }) {
+// Fades + lifts its children in when they scroll into view. `delay` (ms) chains
+// siblings one after another. Without JS or with reduced motion the content is
+// simply visible (see .reveal in globals.css).
+export function Reveal({ children, delay = 0, style, className = '' }: {
+  children: ReactNode; delay?: number; style?: CSSProperties; className?: string
+}) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = ref.current
+    const io = getObserver()
+    if (!el) return
+    if (!io) { el.classList.add('in'); return }
+    io.observe(el)
+    return () => io.unobserve(el)
+  }, [])
+  return (
+    <div ref={ref} className={`reveal ${className}`} style={{ ...style, transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  )
+}
+
+// Depth cue: the element drifts against the scroll in proportion to how far it
+// sits from the middle of the viewport. One rAF-throttled listener per instance,
+// off for reduced motion and when the element is offscreen.
+export function Parallax({ children, speed = 0.08, style, className }: { children: ReactNode; speed?: number; style?: CSSProperties; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let frame = 0
     const update = () => {
       frame = 0
-      if (ref.current) ref.current.style.transform = `translate3d(0, ${Math.min(window.scrollY, 900) * -speed}px, 0)`
+      const r = el.getBoundingClientRect()
+      if (r.bottom < -200 || r.top > window.innerHeight + 200) return
+      const offset = (r.top + r.height / 2 - window.innerHeight / 2) * speed
+      el.style.transform = `translate3d(0, ${Math.max(-60, Math.min(60, offset)).toFixed(1)}px, 0)`
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.removeEventListener('scroll', onScroll); if (frame) cancelAnimationFrame(frame) }
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); if (frame) cancelAnimationFrame(frame) }
   }, [speed])
-  return <div ref={ref} style={{ willChange: 'transform', ...style }}>{children}</div>
+  return <div ref={ref} className={className} style={{ willChange: 'transform', ...style }}>{children}</div>
 }
 
 const LINKS = [
