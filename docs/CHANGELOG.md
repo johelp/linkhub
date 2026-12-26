@@ -2,6 +2,12 @@
 
 Formato: más reciente primero. Cada cambio en rutas, migraciones, variables, bloques, flags, herramientas MCP o pasarelas debe añadir aquí una entrada (ver «Política de documentación» en `AGENTS.md`).
 
+## 2026-12-26 — Migración 023 reconciliada (`loyalty_hardening`)
+
+**Añadido**
+- `supabase/migrations/023_loyalty_hardening.sql`: reconstruido leyendo el esquema real de `rfgmqiuujpngemnngzmo` con el MCP de Supabase (policy, función y trigger ya estaban aplicados ahí, sin archivo en el repo — ver entrada de abajo). Endurece el insert público de `loyalty_cards`: valida el formato de `code` (evita que se guarde cualquier string bajo la ruta pública `/l/[code]`), acota el largo de `block_id`, exige que la página esté publicada, y agrega un trigger `loyalty_cards_throttle` que limita a 30 tarjetas por página y minuto.
+- `docs/developers/migraciones-y-entornos.md`: fila de la 023 actualizada de "sin archivo" a su contenido real.
+
 ## 2026-12-26 — Reconciliación de estado para entrega (sin cambios de código)
 
 **Encontrado** (verificado en vivo contra el proyecto de Supabase real `rfgmqiuujpngemnngzmo` con el MCP de Supabase, no contra documentación)

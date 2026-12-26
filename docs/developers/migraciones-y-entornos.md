@@ -27,11 +27,11 @@ Las migraciones están en `supabase/migrations/`, numeradas e **idempotentes** (
 | 022 | `022_security_advisor_fixes.sql` | Vistas `security_invoker`, revoca `EXECUTE` en funciones de trigger, fija `search_path` | Vistas que saltan RLS |
 | 021 | `021_custom_domains.sql` | `custom_domains` + estado (pending/verified/active), token y restricciones; **sustituye la política de la 001** (el dueño ya no puede escribir `verified`) | Sin dominio propio |
 | 020 | `020_roadmap_votes.sql` | `roadmap_votes` (máx. 10 votos por cuenta, RLS del dueño; totales solo con service role) | Sin votos en Próximamente |
-| **023** | **⚠️ sin archivo** (ver nota) | Aplicada en el proyecto real como `linkhub_023_loyalty_hardening` pero sin `.sql` en el repo | Esquema real desincronizado del repo — reconstruir desde el historial de Supabase antes de depender de "correr todo `supabase/migrations/`" para levantar un entorno nuevo |
+| **023** | `023_loyalty_hardening.sql` | Endurece la policy de insert público de `loyalty_cards` (valida formato de `code`, largo de `block_id`, exige página publicada) + trigger `loyalty_cards_throttle` (máx. 30 tarjetas/página/minuto) | Un visitante podría crear tarjetas con códigos arbitrarios contra páginas no publicadas, o floodear `loyalty_cards` sin límite |
 
 Notas:
 
-- **Migración 023 pendiente de reconciliar**: se aplicó contra `rfgmqiuujpngemnngzmo` (probablemente con el MCP de Supabase desde otra sesión) sin que exista `023_loyalty_hardening.sql` en `supabase/migrations/`. No se adivinó el contenido para no documentar algo incorrecto — hace falta traer el SQL real aplicado (historial de Supabase / `supabase db diff`) y commitearlo como correspondiente a este número antes de confiar en que el repo describe el esquema completo.
+- **Migración 023 reconciliada** (26 dic 2026): se había aplicado contra `rfgmqiuujpngemnngzmo` sin archivo `.sql` en el repo (probablemente con el MCP de Supabase desde otra sesión). El contenido de la tabla de arriba se reconstruyó leyendo la policy, el trigger y la función reales desde el esquema en vivo (no adivinado) y ya está commiteado como `023_loyalty_hardening.sql`.
 
 - **018 y 019 son independientes** entre sí (ambas solo dependen de `profiles`/`pages`); aplícalas en orden numérico igualmente.
 - La 018 revoca privilegios de columna: el navegador nunca puede leer `key_hash` y solo puede modificar `revoked_at`. No la edites para «arreglar» permisos sin leer el comentario de cabecera.

@@ -13,10 +13,9 @@ Verificado recién contra el proyecto de Supabase real (`rfgmqiuujpngemnngzmo`, 
 
 | Pendiente | Estado | Por qué importa |
 |---|---|---|
-| **Migración `023` sin commitear**: la base tiene aplicada `linkhub_023_loyalty_hardening` (vía MCP de Supabase, probablemente en otra sesión) pero no existe ningún `023_*.sql` en `supabase/migrations/` ni entrada en `docs/developers/migraciones-y-entornos.md` | 🔴 pendiente | El repo ya no describe el 100% del esquema real — quien corra las migraciones "desde cero" en otro proyecto (staging nuevo, disaster recovery) se queda corto. Reconstruir el `.sql` desde el historial real de Supabase (no adivinarlo) y documentarlo en la tabla de migraciones + CHANGELOG |
 | Leaked Password Protection desactivada en Supabase Auth | 🟡 fácil | Un toggle (Auth → Policies) — compara contraseñas nuevas contra HaveIBeenPwned |
 
-**No pendiente, para que no se repita el diagnóstico**: credenciales rotadas, migraciones 002–022 aplicadas, Auth URL configuration al día, PR #1 mergeado — todo esto que decía la versión anterior de esta sección ya está resuelto.
+**No pendiente, para que no se repita el diagnóstico**: credenciales rotadas, migraciones 002–023 aplicadas y ahora todas con archivo en `supabase/migrations/` (la 023 estaba aplicada en vivo sin commitear — reconstruida y documentada el 26 dic 2026), Auth URL configuration al día, PR #1 mergeado — todo esto que decía la versión anterior de esta sección ya está resuelto.
 
 ## Planes (por tipo de bloque)
 
