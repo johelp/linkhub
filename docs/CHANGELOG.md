@@ -2,6 +2,13 @@
 
 Formato: más reciente primero. Cada cambio en rutas, migraciones, variables, bloques, flags, herramientas MCP o pasarelas debe añadir aquí una entrada (ver «Política de documentación» en `AGENTS.md`).
 
+## 2026-12-26 — Reconciliación de estado para entrega (sin cambios de código)
+
+**Encontrado** (verificado en vivo contra el proyecto de Supabase real `rfgmqiuujpngemnngzmo` con el MCP de Supabase, no contra documentación)
+- La base tiene aplicada una migración `linkhub_023_loyalty_hardening` que **no tiene archivo `.sql` en `supabase/migrations/`** ni entrada en `docs/developers/migraciones-y-entornos.md` — se aplicó directo (probablemente con el MCP de Supabase desde otra sesión) sin commitear el cambio correspondiente. Pendiente: reconstruir el `.sql` real desde el historial de Supabase (no adivinarlo) y documentarlo como `023_loyalty_hardening.sql`.
+- Asesor de seguridad de Supabase: "Leaked Password Protection" desactivada en Auth (fix de un toggle). El resto de los hallazgos (RLS activado sin policies en `payment_connections`, `feature_flags`, etc.) es a propósito — mismo criterio documentado para `payment_connections` en `SETUP.md`.
+- `README.md` tenía un banner de "Estado actual" de sep. 2026 que dejaba la falsa impresión de que PR #1 seguía sin mergear y el proyecto en ~17 bloques — en realidad PR #1 ya está en `main` y el catálogo creció a 22 bloques (`faq`, `vcard`, `map_embed`, `appointment_request`, `order_menu` se sumaron sin quedar reflejados ahí). Corregido.
+
 ## 2026-11-09 — Base de datos migrada y correcciones del asesor de seguridad
 
 **Hecho** (proyecto Supabase `linkhub`, ref `rfgmqiuujpngemnngzmo`, que hoy sirve a producción y staging)

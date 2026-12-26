@@ -5,35 +5,32 @@ Stack: **Next.js 16 · Supabase · Stripe · Mercado Pago · Vercel/Railway · T
 Guía completa de cuentas, variables de entorno, deploy, Stripe/Mercado Pago y rotación de credenciales: ver [`SETUP.md`](./SETUP.md).
 Ideas y features planeadas (no construidas): ver [`ROADMAP.md`](./ROADMAP.md).
 
-## ⚠️ Estado actual (11 sep 2026)
+## ⚠️ Estado actual (26 dic 2026)
 
-**Producción (`linkhub-pi.vercel.app`) está corriendo el código de [PR #1](https://github.com/johelp/linkhub/pull/1), todavía sin mergear a `main`** — se promovió manualmente porque la versión que había en `main` no andaba. CI del PR en verde (lint, build, preview de Vercel y Supabase), pero falta cerrar esto **antes de anunciar nada al equipo como estable**:
+**PR #1 ya está mergeado a `main`** (lo que decía esta sección hasta ahora quedó obsoleto). El proyecto creció mucho desde entonces — ver `docs/CHANGELOG.md` para el historial completo (servidor MCP, API keys, dominio propio, emails con identidad propia, páginas legales, alertas/observabilidad, creación de página asistida por IA, etc.) y `docs/developers/` para la arquitectura real.
+
+Verificado recién contra el proyecto de Supabase real (`rfgmqiuujpngemnngzmo`, `ACTIVE_HEALTHY`) con el MCP de Supabase:
 
 | Pendiente | Estado | Por qué importa |
 |---|---|---|
-| Rotar credenciales de Supabase (`anon`/`service_role`, filtradas en un commit viejo de `main`) | 🟡 en curso | Las que están filtradas siguen siendo válidas hasta rotarlas |
-| Correr migraciones `001`–`009` contra el proyecto real | 🔴 pendiente | La `005` cierra un agujero real: hoy cualquier usuario logueado puede auto-asignarse plan Pro sin pagar, llamando a Supabase directo desde la consola del navegador |
-| Auth → URL Configuration (Site URL / redirect) en Supabase | 🔴 pendiente | Sin esto el login con magic link no redirige bien en producción |
-| Env vars de Supabase actualizadas en Vercel | 🟡 sin confirmar | Necesario para que las credenciales rotadas tomen efecto |
-| Mergear PR #1 a `main` | 🔴 pendiente | Higiene de repo — el código ya está en producción de todos modos |
+| **Migración `023` sin commitear**: la base tiene aplicada `linkhub_023_loyalty_hardening` (vía MCP de Supabase, probablemente en otra sesión) pero no existe ningún `023_*.sql` en `supabase/migrations/` ni entrada en `docs/developers/migraciones-y-entornos.md` | 🔴 pendiente | El repo ya no describe el 100% del esquema real — quien corra las migraciones "desde cero" en otro proyecto (staging nuevo, disaster recovery) se queda corto. Reconstruir el `.sql` desde el historial real de Supabase (no adivinarlo) y documentarlo en la tabla de migraciones + CHANGELOG |
+| Leaked Password Protection desactivada en Supabase Auth | 🟡 fácil | Un toggle (Auth → Policies) — compara contraseñas nuevas contra HaveIBeenPwned |
 
-**Recién agregado** (en PR #1, no mergeado): páginas con plantilla al crear una página nueva (Vacía / Catálogo de precios / Ficha de contacto / Media kit), bloque de Menú/Carta con categorías y precios (no un simple link a PDF), fix de bloques que quedaban invisibles en el editor hasta configurarlos (imagen, video, menú).
-
-**Pendiente de construir** (specs escritas en `ROADMAP.md`, sin código todavía): subida de imágenes optimizadas (hoy solo se puede pegar una URL externa), revisión más amplia del editor (a definir con el equipo qué falta puntualmente), modelo de costos por uso en vez de por bloque.
+**No pendiente, para que no se repita el diagnóstico**: credenciales rotadas, migraciones 002–022 aplicadas, Auth URL configuration al día, PR #1 mergeado — todo esto que decía la versión anterior de esta sección ya está resuelto.
 
 ## Planes (por tipo de bloque)
 
 | Bloque / Feature | Free | Pro (€19/mes) |
 |---|---|---|
 | Link, Etiqueta de sección, Divisor | ✅ | ✅ |
-| Destacado, Desplegable, Redes, Contacto, Texto, Imagen, Video, Captura de email, Cobrar (MP), Entradas a evento, Horario, Reseñas de Google, Tarjeta de sellos, Menú/Carta | ❌ | ✅ |
+| Destacado, Desplegable, Redes, Contacto, Texto, Imagen, Video, Captura de email, Cobrar (MP), Entradas a evento, Horario, Reseñas de Google, Tarjeta de sellos, Menú/Carta, FAQ, vCard, Mapa, Solicitar cita, Pedido por WhatsApp | ❌ | ✅ |
 | Multiidioma | ❌ | ✅ |
 | Filtros de temporada | ❌ | ✅ |
 | QR personalizado | básico | ✅ |
 | Dominio propio | ❌ | ✅ |
 | Páginas | 1 | ∞ |
 
-17 bloques en total — catálogo completo visible en la home del sitio.
+22 bloques en total (`src/lib/blocks/registry.ts` es la fuente de verdad si esta tabla queda desactualizada de nuevo) — catálogo completo visible en la home del sitio.
 
 ## Setup local
 

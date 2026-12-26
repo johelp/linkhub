@@ -27,8 +27,11 @@ Las migraciones están en `supabase/migrations/`, numeradas e **idempotentes** (
 | 022 | `022_security_advisor_fixes.sql` | Vistas `security_invoker`, revoca `EXECUTE` en funciones de trigger, fija `search_path` | Vistas que saltan RLS |
 | 021 | `021_custom_domains.sql` | `custom_domains` + estado (pending/verified/active), token y restricciones; **sustituye la política de la 001** (el dueño ya no puede escribir `verified`) | Sin dominio propio |
 | 020 | `020_roadmap_votes.sql` | `roadmap_votes` (máx. 10 votos por cuenta, RLS del dueño; totales solo con service role) | Sin votos en Próximamente |
+| **023** | **⚠️ sin archivo** (ver nota) | Aplicada en el proyecto real como `linkhub_023_loyalty_hardening` pero sin `.sql` en el repo | Esquema real desincronizado del repo — reconstruir desde el historial de Supabase antes de depender de "correr todo `supabase/migrations/`" para levantar un entorno nuevo |
 
 Notas:
+
+- **Migración 023 pendiente de reconciliar**: se aplicó contra `rfgmqiuujpngemnngzmo` (probablemente con el MCP de Supabase desde otra sesión) sin que exista `023_loyalty_hardening.sql` en `supabase/migrations/`. No se adivinó el contenido para no documentar algo incorrecto — hace falta traer el SQL real aplicado (historial de Supabase / `supabase db diff`) y commitearlo como correspondiente a este número antes de confiar en que el repo describe el esquema completo.
 
 - **018 y 019 son independientes** entre sí (ambas solo dependen de `profiles`/`pages`); aplícalas en orden numérico igualmente.
 - La 018 revoca privilegios de columna: el navegador nunca puede leer `key_hash` y solo puede modificar `revoked_at`. No la edites para «arreglar» permisos sin leer el comentario de cabecera.
